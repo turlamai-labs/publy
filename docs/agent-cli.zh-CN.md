@@ -61,6 +61,11 @@ HTTP 409 `DRAFT_OUTCOME_UNKNOWN` / `IDEMPOTENCY_CONFLICT` 需要另行检查远�
 仍可生成带错误提示的预览，但 JSON 中 `ok:false`、退出码为 4。
 检查和预览都不会创建公众号草稿。
 
+CLI 1.1.0 之后的开发版每次生成默认预览时，会在同一用户、同一临时目录下
+保留最近 5 份预览，所有格式合计，包含退出码为 4 的预览。要长期保存，
+用 `--out` 指定缓存目录之外的路径。清理会跳过修改过的预览和旧版目录。
+进程崩溃或文件被占用时可能有额外残留。CLI 1.1.0 仍需手动清理。
+
 ### 发布形式
 
 当 `capabilities --json` 声明 `publicationFormats` 时，对 `check`、`preview`、`publish` 使用相同的 `--format article|image|cards`，即可只为本次操作选择形式，不修改 Markdown。`formatSource` 仅为 `choice` 或 `default`，笔记属性不控制发布。`publish` 缺少明确类型返回 `FORMAT_REQUIRED`（退出码2）；检查、预览和投递需复用 `--title`、`--cover`、`--theme`、`--author`、`--digest`、`--caption` 或 `--caption-file`。无效值在投递前返回 `FORMAT_INVALID`。预览需与选择的形式一致；不要根据字数或图片静默推断。未传 `--theme` 时，`publish` 使用所选账号保存的主题（`account add --theme`），前提是该主题适用于当前格式；不适用的保存主题写入 `warnings` 并改用默认主题。`check`、`preview`、`render`、`card` 不读取账号，要让草稿与预览一致，请对这些命令显式传 `--theme`。[通用 Publy 发布技能](../skills/publy-publish/SKILL.md)记录了 Agent 工作流。

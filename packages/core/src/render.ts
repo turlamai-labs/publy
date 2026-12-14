@@ -73,9 +73,12 @@ function escapeAttr(s: string): string {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
+function formulaId(tex: string, display: boolean): string {
+  return crypto.createHash("sha1").update(tex + (display ? "\u0001" : "\u0000")).digest("hex").slice(0, 10);
+}
+
 function mathPlaceholder(tex: string, display: boolean): string {
-  const hex = crypto.createHash("sha1").update(tex + (display ? "\u0001" : "\u0000")).digest("hex").slice(0, 10);
-  return `<img class="publy-math" src="publy-math://${hex}" alt="${escapeAttr(tex)}" data-tex="${escapeAttr(tex)}" data-display="${display ? 1 : 0}" data-hex="${hex}">`;
+  return `<img class="publy-math" src="publy-math://${formulaId(tex, display)}" alt="${escapeAttr(tex)}" data-tex="${escapeAttr(tex)}" data-display="${display ? 1 : 0}">`;
 }
 
 class AttachmentCollector {
@@ -169,10 +172,12 @@ function renderMarkdownWithCleanup(
   // HTML/CSS math does not. Same TeX hashes to the same file name, so repeated
   // formulas upload once (and hit the server's material cache).
   const mathNames = new Map<string, string>();
+  let mathDir: string | undefined;
   $("img.publy-math").each((_, el) => {
     const texStr = $(el).attr("data-tex") ?? "";
     const display = $(el).attr("data-display") === "1";
-    const hex = $(el).attr("data-hex") ?? crypto.randomBytes(5).toString("hex");
+    // Raw HTML attributes are never filenames in the shared render directory.
+    const hex = formulaId(texStr, display);
     const img = texToPng(texStr, display);
     if (!img) {
       warnings.push(`Math not rendered (mathjax-full unavailable or TeX error): ${texStr.slice(0, 40)}`);
@@ -181,9 +186,11 @@ function renderMarkdownWithCleanup(
     }
     let name = mathNames.get(hex);
     if (!name) {
-      const outDir = fs.mkdtempSync(path.join(os.tmpdir(), "publy-math-"));
-      generatedDirs.add(outDir);
-      const outPath = path.join(outDir, `formula-${hex}.png`);
+      if (!mathDir) {
+        mathDir = fs.mkdtempSync(path.join(os.tmpdir(), "publy-math-"));
+        generatedDirs.add(mathDir);
+      }
+      const outPath = path.join(mathDir, `formula-${hex}.png`);
       fs.writeFileSync(outPath, img.png);
       name = collector.add(outPath);
       mathNames.set(hex, name);

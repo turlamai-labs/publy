@@ -84,7 +84,11 @@ private. See the [operator guide](operator-guide.md) for login and page-by-page 
 
 ## Data, backup and recovery
 
-Publy removes generated formula, SVG and card intermediates after they are consumed by the CLI or plugin. A preview HTML file deliberately created for you to open is an output and can contain your content; delete it when finished. Keep source Markdown and media locally. Back up server configuration, databases, job history and encryption material together using restricted, encrypted storage. Before restoration, stop all writers and isolate the server. A job pending in an older backup may already have been delivered; follow the [restore procedure](operations.md#backup-and-restore-developer-self-hosted-deployments) to quarantine jobs and reconcile draft and account changes since the snapshot.
+Publy removes generated formula, SVG and card intermediates after they are consumed by the CLI or plugin. Preview HTML can contain the whole note and embedded images. Delete sensitive previews when you finish reviewing them.
+
+**Development builds after CLI 1.1.0.** Each new default `publy preview` keeps the five most recent previews in the current user's temporary folder. Older tabs may stop reloading. To keep a copy, use `--out review.html` outside that folder. The CLI leaves explicit exports, older versions’ files and edited previews alone. A crash or locked file can leave extra copies. CLI 1.1.0 requires manual cleanup.
+
+Keep source Markdown and media locally. Back up server configuration, databases, job history and encryption material together using restricted, encrypted storage. Before restoration, stop all writers and isolate the server. A job pending in an older backup may already have been delivered; follow the [restore procedure](operations.md#backup-and-restore-developer-self-hosted-deployments) to quarantine jobs and reconcile draft and account changes since the snapshot.
 
 When a delivery loses its connection, the outcome is "unknown", not "failed": query the original request identity (`publy publish-result <key>`, or the plugin query action), then check the WeChat draft box. The server records a success only after receiving a confirmation; submitting again can create a duplicate even with the same request identity. Check the draft box before taking any action on an interrupted scheduled job too.
 

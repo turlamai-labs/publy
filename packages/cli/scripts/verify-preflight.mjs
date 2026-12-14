@@ -11,6 +11,8 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const entrypoint = path.resolve(here, "..", "dist", "index.js");
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "publy-check-smoke-"));
+// Test previews must never rotate a developer's previews.
+Object.assign(process.env, { TMPDIR: dir, TMP: dir, TEMP: dir });
 const run = (file, ...extra) => {
   const result = spawnSync(process.execPath, [entrypoint, "check", file, "--json", ...extra], {
     encoding: "utf8",
@@ -471,6 +473,48 @@ try {
   assert.ok(previewReport.output.endsWith(".html"));
   assert.equal(fs.readFileSync(goodPath, "utf8"), goodSource);
   fs.rmSync(path.dirname(previewReport.output), { recursive: true, force: true });
+
+  // Exercise retention across separate CLI processes, including a changed
+  // preview, an unrelated legacy folder and an explicit output.
+  const legacy = path.join(dir, "publy-preview-legacy");
+  fs.mkdirSync(legacy);
+  fs.writeFileSync(path.join(legacy, "index.html"), "legacy");
+  const outputs = [];
+  const originalNote = fs.readFileSync(cleanupNote);
+  const savedPreview = fs.readFileSync(imagePreviewPath);
+  for (let i = 0; i < 7; i++) {
+    const review = cli("preview", cleanupNote, "--json", "--title", "Review " + i);
+    assert.equal(review.status, 0, review.stderr);
+    const { output, networkUsed, submitted } = JSON.parse(review.stdout);
+    assert.equal(networkUsed, false);
+    assert.equal(submitted, false);
+    assert.match(fs.readFileSync(output, "utf8"), /data:image\/png;base64,/);
+    if (i === 0) fs.writeFileSync(output, "edited");
+    outputs.push(output);
+  }
+  assert.equal(fs.readFileSync(outputs[0], "utf8"), "edited");
+  assert.ok(!fs.existsSync(path.dirname(outputs[1])));
+  for (const [i, file] of outputs.entries()) {
+    if (i >= 2) assert.ok(fs.readFileSync(file, "utf8").includes("<title>Review " + i + "</title>"));
+  }
+  assert.deepEqual(fs.readFileSync(cleanupNote), originalNote);
+  assert.deepEqual(fs.readFileSync(imagePreviewPath), savedPreview);
+  assert.equal(fs.readFileSync(path.join(legacy, "index.html"), "utf8"), "legacy");
+  assert.deepEqual(fs.readdirSync(dir).filter((name) => /^publy-(math|svg)-/.test(name)), []);
+  const cache = path.dirname(path.dirname(outputs[0]));
+  const beforeFailure = fs.readdirSync(cache);
+  assert.equal(beforeFailure.length, 6);
+  const failed = cli("preview", goodPath, "--theme", "no-such-theme", "--json");
+  assert.notEqual(failed.status, 0);
+  assert.deepEqual(fs.readdirSync(cache), beforeFailure);
+  fs.unlinkSync(outputs[0]);
+  const extra = path.join(path.dirname(outputs[2]), "keep.txt");
+  fs.writeFileSync(extra, "personal");
+  const next = cli("preview", goodPath, "--json");
+  assert.equal(next.status, 0, next.stderr);
+  assert.ok(!fs.existsSync(path.dirname(outputs[0])), "empty preview folder was not reclaimed");
+  assert.equal(fs.readFileSync(extra, "utf8"), "personal");
+  assert.ok(fs.existsSync(outputs[2]), "leave folders with extra files untouched");
 
   const badPreview = cli("preview", path.join(project, "absent.md"), "--json");
   assert.equal(badPreview.status, 2, badPreview.stderr);

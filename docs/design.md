@@ -178,7 +178,9 @@ publy quota                                    # 群发配额余量
 - 输入兼容 Obsidian：`![[img.png|650]]`、`[[wikilink|别名]]` 原生解析（`--media-dir` 指定资源目录）；类型、标题、封面与主题等仅从本次参数读取
 - 密钥管理：配置文件只存环境变量名引用（`--secret-env`），与 tlai 技能的 `${VAR}` 约定一致
 
-Core callers that use `renderMarkdown` must read any generated attachment files before calling `result.cleanup()` in a `finally` block. That cleanup removes only renderer-owned intermediate files, never source assets. CLI and plugin paths do this automatically; deliberately created preview HTML remains an output for the user to remove.
+Core callers that use `renderMarkdown` must read any generated attachment files before calling `result.cleanup()` in a `finally` block. That cleanup removes only renderer-owned intermediate files, never source assets. The CLI and plugin do this automatically. A render uses at most one private math directory and releases it on error or cleanup.
+
+In development builds after CLI 1.1.0, a completed default `preview` keeps the most recent five HTML previews per user and OS temp root across all formats. This includes exit 4 previews. Rotation is best effort and skips edited files, links, directories with other files and legacy output. Explicit `--out` exports outside the cache remain user-managed. No exit code or JSON field changes.
 
 ### Agent theme preview (development)
 

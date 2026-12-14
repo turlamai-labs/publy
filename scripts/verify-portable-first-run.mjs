@@ -79,6 +79,19 @@ try {
     assert.equal(report.submitted, false);
     if (command === "preview") assert.match(fs.readFileSync(report.output, "utf8"), /data:image\/png;base64/);
   }
+  // Verify retention through the actual launcher on each supported OS.
+  const previews = [];
+  for (let i = 0; i < 6; i++) {
+    const report = await cli(["preview", ...article, "--title", "Preview " + i]);
+    assert.equal(report.ok, true);
+    previews.push(report.output);
+  }
+  assert.equal(fs.existsSync(path.dirname(previews[0])), false);
+  for (const [i, file] of previews.entries()) {
+    if (i > 0) assert.ok(fs.readFileSync(file, "utf8").includes("<title>Preview " + i + "</title>"));
+  }
+  assert.equal(fs.readdirSync(path.dirname(path.dirname(previews[5]))).length, 5);
+  assert.deepEqual(fs.readdirSync(temp).filter((name) => /^publy-(math|svg)-/.test(name)), []);
   assert.equal(posts.length, 0);
   assert.equal((await cli(["config", "set", "server", `http://127.0.0.1:${server.address().port}`])).ok, true);
   assert.equal((await cli(["config", "set", "api_key", "--stdin"], { input: key + "\n" })).ok, true);
