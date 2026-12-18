@@ -329,13 +329,32 @@ export default class PublyPlugin extends Plugin {
   /** authenticated GET against the configured server; throws on config/HTTP errors */
   async apiGet<T>(path: string): Promise<T> {
     const base = new URL(this.settings.server);
-    const res = await requestUrl({
-      url: new URL(path, base).toString(),
-      method: "GET",
-      headers: { "x-api-key": this.settings.apiKey },
+    // On Linux, requestUrl to an unreachable server (connection-refused or a
+    // DNS hang) may never settle, leaving callers like openHistory() stuck at
+    // "Loading…" forever (#147). Race an explicit deadline so every caller
+    // lands in its existing failure path instead.
+    const timeoutMs = 15_000;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const deadline = new Promise<never>((_, reject) => {
+      timer = setTimeout(
+        () => reject(new Error(`no response within ${timeoutMs / 1000}s`)),
+        timeoutMs,
+      );
     });
-    if (res.status >= 400) throw new Error(`HTTP ${res.status}`);
-    return res.json as T;
+    try {
+      const res = await Promise.race([
+        requestUrl({
+          url: new URL(path, base).toString(),
+          method: "GET",
+          headers: { "x-api-key": this.settings.apiKey },
+        }),
+        deadline,
+      ]);
+      if (res.status >= 400) throw new Error(`HTTP ${res.status}`);
+      return res.json as T;
+    } finally {
+      clearTimeout(timer);
+    }
   }
 
   async openHistory(): Promise<void> {
