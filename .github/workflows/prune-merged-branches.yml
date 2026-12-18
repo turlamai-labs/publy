@@ -1,14 +1,15 @@
 # Branch hygiene for publy only. Uses GitHub's per-repository token;
 # cannot delete branches in a different repository. Deliberately conservative.
+#
+# No pull_request_target trigger: GitHub restricts that event on public
+# repositories by default, so every closed PR produced a startup_failure
+# (#143). Allowing it is an owner Actions-policy choice; until then the
+# base-branch run after each merge to main covers the same cleanup.
 name: Prune safely merged topic branches
 
 on:
   push:
     branches: [main]
-    paths:
-      - .github/workflows/prune-merged-branches.yml
-  pull_request_target:
-    types: [closed]
   workflow_dispatch:
 
 permissions:
@@ -17,7 +18,6 @@ permissions:
 
 jobs:
   merged-only:
-    if: github.event_name != 'pull_request_target' || github.event.pull_request.merged == true
     runs-on: ubuntu-latest
     steps:
       - name: Prune confirmed merged-PR or provably ancestor-only topic heads
