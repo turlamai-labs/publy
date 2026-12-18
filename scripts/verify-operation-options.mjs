@@ -21,7 +21,7 @@ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const config=path.join(dir,'config.json');
 fs.writeFileSync(config,JSON.stringify({server:`http://127.0.0.1:${server.address().port}`,api_key:'synthetic-key',accounts:[{name:'fixture'},{name:'themed',theme:'medium'},{name:'stale',theme:'no-such-theme'},{name:'cardthemed',theme:'wechat'}]}));
 const run=(...args)=>new Promise((resolve,reject)=>{
-  const child=spawn(process.execPath,[entry,...args],{env:{...process.env,PUBLY_CONFIG:config}});
+  const child=spawn(process.execPath,[entry,...args],{env:{...process.env,TMPDIR:dir,TMP:dir,TEMP:dir,PUBLY_CONFIG:config}});
   let stdout='',stderr='';child.stdout.on('data',d=>stdout+=d);child.stderr.on('data',d=>stderr+=d);
   const timer=setTimeout(()=>{child.kill();reject(Error('CLI timeout'));},45000);
   child.on('error',reject);child.on('close',code=>{clearTimeout(timer);resolve({code,stdout,stderr});});

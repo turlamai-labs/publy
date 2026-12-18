@@ -45,11 +45,13 @@ test("a Markdown frontmatter theme cannot select a path-like builtin ID", () => 
   // operator workflows; a Markdown field is not that permission.
 });
 
-test("custom theme css wins over theme id", () => {
+test("custom theme css wins over theme id", (t) => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "publy-test-"));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   const cssFile = path.join(dir, "mine.css");
   fs.writeFileSync(cssFile, ":root {\n  --accent: #112233;\n}\n#publy { color: var(--accent); }");
   const result = renderMarkdown(SAMPLE, { customThemePath: cssFile });
+  t.after(result.cleanup);
   assert.ok(result.html.includes("#112233"));
 });
 
@@ -88,10 +90,12 @@ $$
 $$
 `;
 
-test("renderMarkdown rasterizes inline and block TeX into attachments", () => {
+test("renderMarkdown rasterizes inline and block TeX into attachments", (t) => {
   const result = renderMarkdown(MATH_SAMPLE, { theme: "claude" });
+  t.after(result.cleanup);
   const mathRefs = result.attachments.filter((a) => a.name.startsWith("formula-"));
   assert.equal(mathRefs.length, 2, `expected 2 formula attachments, got ${mathRefs.length}`);
+  assert.equal(new Set(mathRefs.map((a) => path.dirname(a.path))).size, 1);
   assert.ok(result.html.includes("attachment://formula-"), "attachment ref missing in html");
   for (const a of mathRefs) {
     const png = fs.readFileSync(a.path);
@@ -107,9 +111,10 @@ test("renderMarkdown rasterizes inline and block TeX into attachments", () => {
   assert.match(result.html, /display:\s*block;\s*margin:\s*12px auto;\s*width:\s*\d+(\.\d+)?px/);
 });
 
-test("inline formulas override theme image margins", () => {
+test("inline formulas override theme image margins", (t) => {
   for (const theme of ["claude", "medium", "wechat", "ink", "tech", "rose", "official", "fortune", "terminal", "news"]) {
     const result = renderMarkdown("文字 $a^2+b^2=c^2$ 继续。", { theme });
+    t.after(result.cleanup);
     const $ = cheerio.load(result.html);
     const formula = $("img.publy-math");
     assert.equal(formula.length, 1, theme);
@@ -121,13 +126,14 @@ test("inline formulas override theme image margins", () => {
   }
 });
 
-test("cleanup removes generated math and SVG intermediates without touching source assets", () => {
+test("cleanup removes generated math and SVG intermediates without touching source assets", (t) => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "publy-cleanup-test-"));
   try {
     const source = path.join(dir, "original.svg");
     const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><circle cx="10" cy="10" r="8"/></svg>';
     fs.writeFileSync(source, svg);
     const result = renderMarkdown("A $x^2$ and ![sample](original.svg)", { baseDir: dir });
+    t.after(result.cleanup);
     const generated = result.attachments.map((a) => a.path);
     assert.equal(generated.length, 2);
     assert.ok(generated.every((file) => fs.existsSync(file)));
@@ -138,9 +144,29 @@ test("cleanup removes generated math and SVG intermediates without touching sour
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
 
-test("renderMarkdown dedupes repeated formulas into one attachment", () => {
+test("a late render failure removes math and SVG files before returning control", (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "publy-error-test-"));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  t.mock.method(os, "tmpdir", () => dir);
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"></svg>';
+  fs.writeFileSync(path.join(dir, "original.svg"), svg);
+  assert.throws(() => renderMarkdown("$x$ and $y$ and ![sample](original.svg)", {
+    baseDir: dir,
+    get footer(): string {
+      const entries = fs.readdirSync(dir);
+      assert.equal(entries.filter((name) => name.startsWith("publy-math-")).length, 1);
+      assert.equal(entries.filter((name) => name.startsWith("publy-svg-")).length, 1);
+      throw new Error("synthetic footer failure");
+    },
+  }), /synthetic footer failure/);
+  assert.deepEqual(fs.readdirSync(dir), ["original.svg"]);
+  assert.equal(fs.readFileSync(path.join(dir, "original.svg"), "utf8"), svg);
+});
+
+test("renderMarkdown dedupes repeated formulas into one attachment", (t) => {
   const md = "同式两次 $E=mc^2$ 与 $E=mc^2$。";
   const result = renderMarkdown(`---\ntitle: t\n---\n\n${md}`, { theme: "claude" });
+  t.after(result.cleanup);
   const mathRefs = result.attachments.filter((a) => a.name.startsWith("formula-"));
   assert.equal(mathRefs.length, 1, "same TeX should hash to one attachment");
   const refs = result.html.match(/attachment:\/\/formula-[0-9a-f]+\.png/g) ?? [];

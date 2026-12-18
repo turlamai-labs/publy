@@ -50,11 +50,12 @@ test("lint requires cover and ending", () => {
   assert.equal(result.problems.length, 3); // count + cover + ending
 });
 
-test("renderCards fires onCard progressively, in order", async () => {
+test("renderCards fires onCard progressively, in order", async (t) => {
   const os = await import("node:os");
   const fs = await import("node:fs");
   const path = await import("node:path");
   const outDir = fs.mkdtempSync(path.join(os.tmpdir(), "publy-oncard-"));
+  t.after(() => fs.rmSync(outDir, { recursive: true, force: true }));
   const existing = path.join(outDir, ".publy-card-0.svg");
   fs.writeFileSync(existing, "user-owned sentinel");
   const seen: number[] = [];
@@ -71,14 +72,14 @@ test("renderCards fires onCard progressively, in order", async () => {
   assert.deepEqual(seen, result.cards.map((_, i) => i));
   assert.ok(seen.length >= 2);
   assert.equal(fs.readFileSync(existing, "utf8"), "user-owned sentinel");
-  fs.rmSync(outDir, { recursive: true, force: true });
 });
 
-test("renderCards produces real PNGs via bundled subset fonts", async () => {
+test("renderCards produces real PNGs via bundled subset fonts", async (t) => {
   const os = await import("node:os");
   const fs = await import("node:fs");
   const path = await import("node:path");
   const outDir = fs.mkdtempSync(path.join(os.tmpdir(), "publy-render-test-"));
+  t.after(() => fs.rmSync(outDir, { recursive: true, force: true }));
   const result = await renderCards(SAMPLE, { theme: "naive", outDir });
   assert.equal(result.cards.length, 3);
   for (const card of result.cards) {

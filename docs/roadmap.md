@@ -87,6 +87,11 @@ user-installed Node (#18), and the website links all three. The Windows
 signature is not a trusted publisher identity. Real payment and real Official
 Account delivery remain the owner's next test (#18, #119).
 
+**CLI development after 1.1.0** ([#144](https://github.com/turlamai/publy/issues/144)).
+Default preview retention is limited to the latest five per user and temp
+root. Formula attachments share one directory per render. The published CLI
+still requires manual preview cleanup.
+
 **Server — packaged.** The latest packaged server release is `server-v0.2.7`
 (2026-12-05). Production was switched to a Linux x64 artifact that passed the
 Server package checks (2026-12-10, #119).

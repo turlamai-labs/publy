@@ -78,6 +78,12 @@ It **never launches the browser**, even without `--no-open`. It writes a
 private self-contained HTML file (which may contain confidential note/image
 bytes). Clean up the preview file/directory after reviewing it.
 
+In development builds after 1.1.0, each default preview rotates older output
+to keep the latest five per user and temporary root across all formats,
+including reviews with exit 4. Use `--out` outside the cache for a persistent
+copy. Rotation skips edited previews and legacy folders. A crash or a file
+lock can leave extra files. CLI 1.1.0 has no automatic rotation.
+
 For `--format cards`, the generated review contains the actual PNG cards;
 if a font is unavailable it **fails without fetching fonts**. A preview with
 blocking problems may still be written for human review, but exits with 4

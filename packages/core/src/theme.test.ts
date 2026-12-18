@@ -42,8 +42,9 @@ test("highlight theme names cannot traverse outside the stylesheet directory", (
   assert.ok(loadHighlightCss("github").length > 0, "ordinary installed highlight CSS must keep working");
 });
 
-test("loadThemeFromCss resolves variables from arbitrary css", () => {
+test("loadThemeFromCss resolves variables from arbitrary css", (t) => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "publy-test-"));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   const file = path.join(dir, "t.css");
   fs.writeFileSync(file, "/* comment */\n:root {\n  --x: #123456;\n}\n#publy { color: var(--x); }");
   const theme = loadThemeFromCss(file);

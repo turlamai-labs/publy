@@ -9,6 +9,7 @@ import path from "node:path";
 import { execFileSync, spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { Command } from "commander";
+import { writeTemporaryPreview } from "./preview-files.js";
 import type { Attachment, JobInfo, PublishRequest, PublishResponse } from "@publy/shared";
 import { blockingMediaWarning, captionToHtml, draftIdempotencyKey, imagePostCaption, lintCards, parseCardSource, parseSource, publicationTitle, publicationDigest, resolvePublication, renderCards, renderMarkdown, stripMarkdown } from "@publy/core";
 import { BUILTIN_CARD_THEMES, loadTheme } from "@publy/core";
@@ -444,10 +445,8 @@ async function cmdPreview(file: string, opts: Record<string, any>): Promise<void
   }
   const selection = resolvePublication(opts.format);
   const cardsMode = selection.format === "cards";
-  const out = opts.out
-    ? path.resolve(opts.out)
-    : path.join(fs.mkdtempSync(path.join(os.tmpdir(), "publy-preview-")), "index.html");
-  if (!allowHtmlOutput(source, out, opts.force === true)) {
+  const explicitOut = opts.out ? path.resolve(opts.out) : undefined;
+  if (explicitOut && !allowHtmlOutput(source, explicitOut, opts.force === true)) {
     if (opts.json) console.log(JSON.stringify({
       schemaVersion: 1, kind: "local-preview", ok: false, code: "OUTPUT_INVALID",
       source, problems: ["Choose a new .html output path or explicitly use --force."],
@@ -531,12 +530,12 @@ async function cmdPreview(file: string, opts: Record<string, any>): Promise<void
     ? `<section role="alert" style="border:2px solid #b42318;background:#fff4f2;color:#7a271a;padding:14px 18px;border-radius:10px;margin:12px 0"><strong>草稿素材未就绪 / Missing draft media</strong><p>下列问题必须在投递公众号草稿前修复：</p><ul>${problems.map((w) => `<li>${escapeHtml(w)}</li>`).join("")}</ul></section>`
     : "";
   const localHeader = `<header style="padding:12px 16px;background:#e7f1ff;border-radius:9px;color:#123962;margin-bottom:12px;font:14px system-ui,sans-serif" role="status"><strong>Publy · 本地预览</strong> — 此内容尚未投递到公众号草稿箱 / Preview only, not submitted</header>`;
-  fs.writeFileSync(
-    out,
-    `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'none'; object-src 'none'; connect-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(title)}</title></head><body style="margin:0;background:#ddd;display:flex;justify-content:center"><main style="max-width:578px;width:100%;padding:14px 8px;box-sizing:border-box">${localHeader}${warningPanel}${preview}</main></body></html>`,
-    { flag: opts.force ? "w" : "wx", mode: 0o600 },
-  );
-  if (process.platform !== "win32") fs.chmodSync(out, 0o600);
+  const html = `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'none'; object-src 'none'; connect-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(title)}</title></head><body style="margin:0;background:#ddd;display:flex;justify-content:center"><main style="max-width:578px;width:100%;padding:14px 8px;box-sizing:border-box">${localHeader}${warningPanel}${preview}</main></body></html>`;
+  const out = explicitOut ?? writeTemporaryPreview(html);
+  if (explicitOut) {
+    fs.writeFileSync(out, html, { flag: opts.force ? "w" : "wx", mode: 0o600 });
+    if (process.platform !== "win32") fs.chmodSync(out, 0o600);
+  }
   if (opts.json) {
     console.log(JSON.stringify({
       schemaVersion: 1, kind: "local-preview", ok: problems.length === 0,
