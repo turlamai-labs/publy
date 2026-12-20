@@ -111,7 +111,7 @@ export function purchasePage(publicIp = "你的服务器公网 IP"): string {
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px">
       <div class="plan" data-plan="personal" data-months="1">
         <div style="font-size:12px;color:var(--text-2)">个人 Personal · 月付</div>
-        <div style="font-size:26px;font-weight:700;margin:6px 0">¥29</div>
+        <div style="font-size:26px;font-weight:700;margin:6px 0">¥19</div>
         <div style="font-size:11px;color:var(--text-3)">1 账号 · 30 次发布/月</div>
       </div>
       <div class="plan" data-plan="personal" data-months="12">
@@ -171,14 +171,14 @@ export function purchasePage(publicIp = "你的服务器公网 IP"): string {
   </div>
 
   <div style="text-align:center;margin-top:28px;font-size:12px;color:var(--text-3);line-height:2">
-    本地排版永久免费、无需注册 · 草稿投递：托管 ¥29/月，或自托管（软件免费，需自备带固定公网 IP 的服务器）<br>
+    本地排版永久免费、无需注册 · 草稿投递：托管 ¥19/月，或自托管（软件免费，需自备带固定公网 IP 的服务器）<br>
     仅走微信公众号官方 API · AppSecret 加密存储永不下发<br>
     <a href="https://github.com/turlamai/publy">GitHub</a> · <a href="https://themes.publy.jrtx.site">主题画廊</a> · <a href="https://publy.jrtx.site">publy.jrtx.site</a>
   </div>
 </div>
 <script>
 var plan = null, months = 0, userKey = '';
-var PRICE = { 'personal': { 1: 29, 12: 290 }, 'studio': { 1: 79, 12: 790 } };
+var PRICE = { 'personal': { 1: 19, 12: 290 }, 'studio': { 1: 79, 12: 790 } };
 document.querySelectorAll('.plan').forEach(function (el) {
   el.onclick = function () {
     document.querySelectorAll('.plan').forEach(function (p) { p.classList.remove('sel'); });
@@ -191,7 +191,7 @@ document.querySelectorAll('.plan').forEach(function (el) {
 document.querySelectorAll('.plan')[0].classList.add('sel');
 plan = 'personal'; months = 1;
 document.getElementById('buy').disabled = false;
-document.getElementById('buy').textContent = '支付 ¥29';
+document.getElementById('buy').textContent = '支付 ¥19';
 
 function show(id, html) { var el = document.getElementById(id); el.style.display = 'block'; el.innerHTML = html; }
 function pollKey(orderId, btn, interval) {
@@ -309,7 +309,7 @@ ${WEB_CSS}</style>
 <main class="wrap">
 <h1>托管投递，按需开通。</h1>
 <p class="lead">Publy 只把 Markdown 变成你公众号里的草稿，不群发、不公开发布。托管版负责稳定出口、凭据保管、排程和未知结果恢复。</p>
-<ol class="steps"><li>填写联系方式，点下方按钮开户</li><li>支付宝扫码支付 ¥29，当月自动生效</li><li>按教程把 API Key 填进插件、绑定公众号，发出第一篇草稿</li></ol>
+<ol class="steps"><li>填写联系方式，点下方按钮开户</li><li>支付宝扫码支付 ${formatFen(HOSTED_OFFERS["publy-personal-monthly"].fen)}，当月自动生效</li><li>按教程把 API Key 填进插件、绑定公众号，发出第一篇草稿</li></ol>
 ${available ? `<div class="notice ok">支付通道已配置。付款成功后，服务权益由 Commerce/Permit 确认；支付返回页本身不代表已开通。</div>` :
   `<div class="notice">支付通道正在接入，暂不可购买。本地排版/复制免费且无需注册；草稿投递可自托管——软件免费，但需自备带固定公网 IP 的服务器：<a href="https://publy.jrtx.site/start.html">开始使用</a>。</div>`}
 ${available ? `<form class="card" id="buy" >
@@ -448,9 +448,12 @@ function manualRecoveryGuidance(supportContact?: string, portalUrl?: string): st
 }
 
 function hostedDirectPurchasePage(portalUrl?: string, supportContact?: string): string {
+  // Single price source: the sellable offer in HOSTED_OFFERS. The displayed
+  // amount must always match the Alipay merchant offer configuration.
+  const price = formatFen(HOSTED_OFFERS["publy-personal-monthly"].fen);
   return `<!doctype html><html lang="zh-CN" class="publy-web"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Publy 托管版 · ¥29/月</title>
+<title>Publy 托管版 · ${price}/月</title>
 <style>${FAMILY_CSS}</style>
 <style>
 *{box-sizing:border-box}body{margin:0;background:var(--kit-bg);color:var(--kit-text);font:15px/1.7 var(--kit-font-sans)}
@@ -473,7 +476,7 @@ ${WEB_CSS}
 <h1>开通 Publy Personal</h1>
 <p class="lead">完成支付宝付款，开始使用公众号草稿托管服务。</p>
 <form class="card" id="buy">
-  <div class="order-summary"><div><strong>Personal</strong><div class="small">30 次成功草稿投递 · 1 个公众号 · 草稿排程</div></div><div class="amount">¥29<small> / 自然月</small></div></div>
+  <div class="order-summary"><div><strong>Personal</strong><div class="small">30 次成功草稿投递 · 1 个公众号 · 草稿排程</div></div><div class="amount">${price}<small> / 自然月</small></div></div>
   <p class="small">本次购买一个自然月，当前需手动续费。有效期以开通结果为准。</p>
   <label class="field" for="contact">账户联系方式（首次开户填写）
     <input type="text" id="contact" name="contact" autocomplete="email" placeholder="you@example.com">
@@ -481,7 +484,7 @@ ${WEB_CSS}
   <div id="restore-block" hidden>
     <label class="field" for="existingKey" id="restore-label">已有账户 API Key（用于恢复同一账户）</label><input type="password" id="existingKey" autocomplete="off"><button type="button" id="copy-key" disabled>复制 API Key 并妥善保存</button>
   </div>
-  <button type="submit" id="pay">支付宝付款 · ¥29</button>
+  <button type="submit" id="pay">支付宝付款 · ${price}</button>
   <p class="small">付款确认后自动开通。刷新页面或换设备时，请用保存的 API Key 恢复。<a href="#" id="restore-toggle">已有账户？用 API Key 恢复</a></p>
   ${hostedRecoveryEntry(portalUrl)}
   ${portalUrl || supportContact ? `<p class="small">${manualRecoveryGuidance(supportContact, portalUrl)}</p>` : ""}
@@ -539,7 +542,7 @@ async function refresh() {
       state.textContent = '已开通 Personal 月包，有效期至 ' + new Date(result.validUntil).toLocaleString() + '。有效期内无需再次购买。';
       say('请保存你的 API Key，用于 CLI、插件或换设备恢复账户。');
     } else {
-      state.textContent = '等待付款 · ¥29';
+      state.textContent = '等待付款 · ${price}';
       if (result.qrDataUrl) { qr.src = result.qrDataUrl; qr.hidden = false; }
       if (result.purchaseUrl) {
         var link = document.createElement('a'); link.id = 'purchase-link'; link.textContent = '打开支付宝购买'; link.href = result.purchaseUrl;

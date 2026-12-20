@@ -2,7 +2,7 @@
 
 [简体中文](nowpay-direct.zh-CN.md) · [pricing](../PRICING.md) · [server installation](../deploy/README.md)
 
-This mode implements authorization decision `2026-10-auth-1` and the approved Personal offer: CNY 29, one calendar MONTH, manual purchase, no automatic renewal. Local rendering, the editor-independent CLI, Obsidian and self-hosted publishing keep their existing free terms. Installing this integration does not open public sales.
+This mode implements authorization decision `2026-10-auth-1` and the approved Personal offer: CNY 19, one calendar MONTH, manual purchase, no automatic renewal. Local rendering, the editor-independent CLI, Obsidian and self-hosted publishing keep their existing free terms. Installing this integration does not open public sales.
 
 ## Deployment and trust
 

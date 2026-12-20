@@ -732,13 +732,14 @@ export class Store {
   }
 }
 
-/** Price table in fen (¥ * 100), mirroring PRICING.md `2026-10-v2` CNY
- *  targets: Personal ¥29/month or ¥290/year, Studio ¥79/month or ¥790/year.
+/** Price table in fen (¥ * 100). The sellable Personal monthly price mirrors
+ *  PRICING.md `2026-12-personal-nowpay-direct-2` (¥19/month); the annual and
+ *  Studio entries are the unsellable catalog from `2026-10-v2` targets.
  *  Providers settle CNY only; the USD column in PRICING is an independent
  *  regional target, not a separate checkout. */
 export const PRICES: Record<Exclude<Plan, "free">, { months: number; fen: number }[]> = {
   personal: [
-    { months: 1, fen: 2900 },
+    { months: 1, fen: 1900 },
     { months: 12, fen: 29000 },
   ],
   studio: [

@@ -814,7 +814,7 @@ test("quota exhaustion returns QUOTA_EXCEEDED before any publish", async () => {
 
 // --- new plans / prices ----------------------------------------------------------------
 
-test("purchase accepts personal and studio plans at PRICING 2026-10-v2 targets", async () => {
+test("purchase accepts the sellable personal monthly offer and rejects unknown plans or durations", async () => {
   const personal = await app.inject({ method: "POST", url: "/purchase", payload: { contact: "p@test", plan: "personal", months: 1 } });
   assert.equal(personal.statusCode, 200);
   const pro = await app.inject({ method: "POST", url: "/purchase", payload: { contact: "p@test", plan: "pro", months: 1 } });

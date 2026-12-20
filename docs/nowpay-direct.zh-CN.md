@@ -2,7 +2,7 @@
 
 [English](nowpay-direct.md) · [收费方案](../PRICING.zh-CN.md) · [服务器安装](../deploy/README.zh-CN.md)
 
-本模式遵循 `2026-10-auth-1`，仅接入 Personal：29元、一个日历月、主动购买、不自动续费。CLI、本地渲染、Obsidian 插件和自托管继续遵循原有免费条款。安装接入代码不表示公开开卖。
+本模式遵循 `2026-10-auth-1`，仅接入 Personal：19元、一个日历月、主动购买、不自动续费。CLI、本地渲染、Obsidian 插件和自托管继续遵循原有免费条款。安装接入代码不表示公开开卖。
 
 ## 部署与信任
 
@@ -12,7 +12,7 @@
 
 在受保护的 `server.json` 配置 `hostedDirect`，完整字段见英文页的 JSON 示例：`socketPath`、`serviceId`、`outProductId`、`issuer`、`racketExecutable`、`verifierScript`、`trustStore`、`purchasingEnabled`。路径须为绝对路径，后面三个文件必须存在。不得同时启用基础网页支付的 checkout/admission 或合成测试通道。真实商品标识与部署记录不进 Git。
 
-两端购买开关默认关闭。正式验签的商品查询须显示 ENABLED、唯一29元 MONTH 档位，核清收款限制并满足当前备案/应用门禁后，才可开放购买。签发端的 `purchase_buyer_allowlist` 可将验收购买入口限制到指定应用账户。停止新增购买不影响核验已有 ALLOW 权益。
+两端购买开关默认关闭。正式验签的商品查询须显示 ENABLED、唯一19元 MONTH 档位，核清收款限制并满足当前备案/应用门禁后，才可开放购买。签发端的 `purchase_buyer_allowlist` 可将验收购买入口限制到指定应用账户。停止新增购买不影响核验已有 ALLOW 权益。
 
 所有非管理员托管请求（包括原免费账户）都须重新查询。签发服务自己调用支付宝后产生绑定当前随机请求的 Permit；Publy 独立验证签名、账户、商品、服务、单调修订、平台周期及新鲜度，排队任务执行前再次检查。缓存的付费标志、浏览器返回均不能开通。平台时间从上海时区转换 UTC，区间含起点、不含终点，不把一个月写成30天。
 

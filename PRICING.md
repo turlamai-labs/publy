@@ -4,7 +4,8 @@
 
 ## Launch status and implementation boundaries
 
-- Policy version: `2026-11-personal-nowpay-direct-1`, 2026-11-20. The owner approved Personal CNY 29 for one month, purchased manually without automatic renewal. This replaces the earlier multi-tier launch target; there is no existing customer cohort to migrate. **The offer is approved for implementation, not on sale or evidence that all launch gates have passed.**
+- Policy version: `2026-12-personal-nowpay-direct-2`, 2026-12-20. The owner lowered the sellable Personal monthly offer from CNY 29 to **CNY 19** ahead of the first controlled real-money purchase; everything else in `2026-11-personal-nowpay-direct-1` (single offer, manual purchase, no auto-renewal) carries over. There is no existing customer cohort to migrate. **The offer is approved for implementation, not on sale or evidence that all launch gates have passed.**
+- Price-change procedure (from `2026-12-personal-nowpay-direct-2`): the Direct consult path performs **no server-side amount assertion** — the charge comes solely from the Alipay merchant offer. When changing the price, reconfigure the merchant amount **before** deploying display changes, so a deployed page can never state a lower price than Alipay charges. Displayed prices derive from `packages/server/src/hosted-offers.ts` and must stay in sync with this file and the merchant configuration.
 - Entitlements cover delivered platforms only. New commercial plans do not change the LICENSE of released source. Source use, modification and redistribution rights are separate from official products, updates and services.
 - Security fixes and reading, backing up or exporting your own data must not require another purchase. BYOK keys, payment-provider secrets and issuer private keys have different owners. Native hosts do not collect payment or issue credentials directly.
 
@@ -12,11 +13,11 @@
 
 **Free CLI/self-hosting with a prepaid hosted publishing month**
 
-The first offer is **Personal: CNY 29 for one calendar month, one-time payment, no automatic renewal**. Only this offer may be enabled for the first launch. Annual, Studio and USD offers remain unavailable; existing catalog entries or UI choices do not authorize their sale.
+The first offer is **Personal: CNY 19 for one calendar month, one-time payment, no automatic renewal**. Only this offer may be enabled for the first launch. Annual, Studio and USD offers remain unavailable; existing catalog entries or UI choices do not authorize their sale.
 
 Stable egress, credential lifecycle, scheduling and recovery are continuous services. Do not offer lifetime hosting, a theme-market commission, unlimited accounts or an enterprise SLA.
 
-The selected launch route is Alipay NowPay Direct. Product eligibility, an effective account whitelist, completed merchant/application requirements and a sellable product are separate gates; eligibility does not enable checkout. Configure one `ONE_TIME_DURATION` / `MONTH` offer at CNY29 in the official management mini-program. Require the actual product capability to be `ENABLED` before offering a new purchase. Collection closing must not erase already purchased rights.
+The selected launch route is Alipay NowPay Direct. Product eligibility, an effective account whitelist, completed merchant/application requirements and a sellable product are separate gates; eligibility does not enable checkout. Configure one `ONE_TIME_DURATION` / `MONTH` offer at CNY19 in the official management mini-program. Require the actual product capability to be `ENABLED` before offering a new purchase. Collection closing must not erase already purchased rights.
 
 Contract: [official Direct guide](https://aipay.alipay.com/docs/vibe-pay/nowpay/direct/nowpay-direct.html) and [signed access decision](https://aipay.alipay.com/docs/vibe-pay/nowpay/direct/api-list/purchase_consult.md).
 

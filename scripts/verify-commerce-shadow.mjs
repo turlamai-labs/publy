@@ -52,7 +52,7 @@ fs.writeFileSync(file, String.raw`#lang racket/base
 (define trust (jsexpr->trust-store trust-json))
 (call-with-output-file (build-path dir "trust.json") #:exists 'error (lambda (out) (write-json trust-json out)))
 ;; Entire payment/issuance fixture is synthetic and stays inside a temporary DB.
-(define amount (money "CNY" 2900))
+(define amount (money "CNY" 1900))
 (define catalog (make-permit-policy-catalog
   (list (offer "personal-monthly" "publy" 'one-time amount "publy-personal-test"))
   (list (make-permit-entitlement-policy "publy-personal-test" 1 #:subject-type 'account
