@@ -58,7 +58,7 @@ fs.writeFileSync(file, String.raw`#lang racket/base
   'approved_at 1 'expires_at 4102444800
   'capabilities (list (hasheq 'offer_id "publy-personal-monthly" 'product_id "publy"
     'method "alipay" 'transaction_type "one-time" 'currency "CNY"
-    'amount_minor 2900 'min_minor 1 'max_minor 100000))))
+    'amount_minor 1900 'min_minor 1 'max_minor 100000))))
 (define admission-path (build-path dir "admission.json"))
 (call-with-output-file admission-path (lambda (out) (write-json record out)))
 (define store (open-sqlite-commerce-storage (build-path dir "commerce.sqlite")))
@@ -75,7 +75,7 @@ fs.writeFileSync(file, String.raw`#lang racket/base
    #:claim-once! (make-sqlite-hosted-replay-claimer nonce-path)
    #:checkout-claim! (make-sqlite-alipay-checkout-claimer claims-path)
    #:resolve-offer (lambda (p o) (and (equal? p "publy") (equal? o "publy-personal-monthly")
-                                      (offer o p 'one-time (money "CNY" 2900) "fixture-policy")))
+                                      (offer o p 'one-time (money "CNY" 1900) "fixture-policy")))
    #:title "Publy Personal" #:admission (read-provider-admission admission-path)
    #:environment "sandbox" #:app-id "fixture-app" #:seller-id "fixture-seller"
    #:private-key private #:notify-url "https://example.test/notify" #:return-url "https://example.test/return"))
@@ -99,7 +99,7 @@ child.stderr.on("data", (chunk) => { output += chunk; });
   if (!ready) throw new Error("Synthetic fixture did not start: " + output.slice(-1000));
   const scope = { issuer: "fixture", subjectType: "account", subjectId: subject, offerId: "publy-personal-monthly", productId: "publy" };
   const input = { endpoint: `http://127.0.0.1:${port}/v1/hosted/alipay-checkout`, serviceId: "service", secret: Buffer.alloc(32, 107),
-    scope, requestId: "fixture-request-1", environment: "sandbox", appId: "fixture-app", amountFen: 2900,
+    scope, requestId: "fixture-request-1", environment: "sandbox", appId: "fixture-app", amountFen: 1900,
     merchantPublicKeyPem: fs.readFileSync(path.join(dir, "public.pem"), "utf8"),
     notifyUrl: "https://example.test/notify", returnUrl: "https://example.test/return" };
   const first = await requestHostedCheckout(input);

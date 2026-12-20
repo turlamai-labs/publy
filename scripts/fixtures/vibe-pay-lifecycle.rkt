@@ -54,7 +54,7 @@
     'status "active" 'purposes '("entitlement") 'not_before 'null 'not_after 'null))))
 (save "trust.json" trust-json)
 (define trust (jsexpr->trust-store trust-json))
-(define selected (offer offer-id "publy" 'one-time (money "CNY" 2900) "fixture-policy"))
+(define selected (offer offer-id "publy" 'one-time (money "CNY" 1900) "fixture-policy"))
 ;; One synthetic day, deliberately not a claim about the commercial month policy.
 (define catalog (make-permit-policy-catalog (list selected)
   (list (make-permit-entitlement-policy "fixture-policy" 1 #:subject-type 'account
@@ -67,7 +67,7 @@
   'checkout_api "alipay.trade.page.pay" 'read_api "alipay.trade.query"
   'approved_at 1 'expires_at 4102444800
   'capabilities (list (hasheq 'offer_id offer-id 'product_id "publy" 'method "alipay"
-    'transaction_type "one-time" 'currency "CNY" 'amount_minor 2900 'min_minor 1 'max_minor 100000))))
+    'transaction_type "one-time" 'currency "CNY" 'amount_minor 1900 'min_minor 1 'max_minor 100000))))
 (define storage (open-sqlite-commerce-storage (file "commerce.sqlite")))
 (define (scope service i type subject o product)
   (and (equal? service "fixture-service") (equal? i issuer) (equal? type "account")
@@ -98,12 +98,12 @@
     (signed-response "alipay_trade_query_response"
       (hasheq 'code "10000" 'app_id "fixture-app" 'seller_id "fixture-seller"
         'out_trade_no (alipay-binding-order-id binding) 'trade_no "fixture-trade"
-        'trade_status "TRADE_SUCCESS" 'total_amount "29.00")))))
+        'trade_status "TRADE_SUCCESS" 'total_amount "19.00")))))
 (define (binding order)
   (define stored (storage-checkout-binding-ref storage order))
   (unless stored (error 'fixture "checkout binding required"))
   (alipay-binding "fixture-app" "fixture-seller" order
-    (checkout-binding-offer-id stored) (checkout-binding-subject-id stored) (money "CNY" 2900)))
+    (checkout-binding-offer-id stored) (checkout-binding-subject-id stored) (money "CNY" 1900)))
 (define (encode value)
   (for/fold ([v value]) ([p (in-list '(("%" . "%25") ("+" . "%2B") ("/" . "%2F") ("=" . "%3D") (" " . "+")))])
     (string-replace v (car p) (cdr p))))
@@ -111,7 +111,7 @@
   (define fields (list (cons "app_id" "fixture-app") (cons "seller_id" "fixture-seller")
     (cons "out_trade_no" order) (cons "trade_no" "fixture-trade")
     (cons "notify_id" "fixture-notify") (cons "gmt_payment" (timestamp (- now 60) 28800))
-    (cons "trade_status" "TRADE_SUCCESS") (cons "total_amount" "29.00") (cons "sign_type" "RSA2")))
+    (cons "trade_status" "TRADE_SUCCESS") (cons "total_amount" "19.00") (cons "sign_type" "RSA2")))
   (string->bytes/utf-8 (string-join
     (for/list ([p (in-list (cons (cons "sign" (sign (alipay-signing-content fields))) fields))])
       (string-append (car p) "=" (encode (cdr p)))) "&")))
@@ -136,7 +136,7 @@
     [(refund)
      (define response (signed-response "alipay_trade_fastpay_refund_query_response"
        (hasheq 'code "10000" 'out_trade_no order 'trade_no "fixture-trade"
-         'out_request_no "fixture-refund" 'refund_amount "29.00" 'refund_status "REFUND_SUCCESS"
+         'out_request_no "fixture-refund" 'refund_amount "19.00" 'refund_status "REFUND_SUCCESS"
          'gmt_refund_pay (timestamp now 28800))))
      (journal-alipay-full-refund! storage response (pem provider) (binding order)
        "fixture-refund" #:received-at (current-seconds))
