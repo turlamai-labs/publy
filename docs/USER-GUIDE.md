@@ -6,7 +6,7 @@ Turn Markdown into WeChat article drafts and image-post cards, with local previe
 
 ## Availability
 
-CLI, default themes, Obsidian and self-hosting remain free under their existing licences. Public hosted purchasing is open (Personal ¥29 per calendar month, no auto-renewal); there is no unlimited plan.
+CLI, default themes, Obsidian and self-hosting remain free under their existing licences. Public hosted purchasing is open (Personal ¥19 per calendar month, no auto-renewal); there is no unlimited plan.
 
 Install or update Publy through [Obsidian Community Plugins](https://community.obsidian.md/plugins/publy). The [standalone desktop app](https://github.com/turlamai/publy/issues/118) is in candidate testing and has no public installer yet.
 
@@ -16,7 +16,7 @@ Open the [free browser workbench](https://publy-api.jrtx.site/workbench/) to pas
 
 Follow the [step-by-step WeChat connection guide](wechat-setup.md): check official API permissions → open your service’s `/setup` → copy its egress IP → add the **API IP whitelist** in the official WeChat console → check and connect → configure Obsidian with the service root URL and Publy Key → explicitly approve one test draft and inspect it in WeChat.
 
-The guide includes official entry links, credential sources, concrete actions, success criteria, and recovery for whitelist errors, a new computer, unknown outcomes and paid-but-inactive access. Public hosted purchasing is open: Personal ¥29 per calendar month, bought at the official connection page. Do not pay just to connect or reset AppSecret merely to follow the guide.
+The guide includes official entry links, credential sources, concrete actions, success criteria, and recovery for whitelist errors, a new computer, unknown outcomes and paid-but-inactive access. Public hosted purchasing is open: Personal ¥19 per calendar month, bought at the official connection page. Do not pay just to connect or reset AppSecret merely to follow the guide.
 
 ### Replace a lost hosted API Key
 

@@ -108,7 +108,7 @@ test("Direct uses only authenticated user IDs, restores accounts after restart a
     assert.equal((await app.inject({ method: "POST", url: "/v1/hosted/status", payload: {} })).statusCode, 401);
     assert.equal((await app.inject({ method: "POST", url: "/v1/hosted/checkout", headers, payload: { offer: "publy-studio-annual", requestId: "request_synthetic" } })).statusCode, 409);
     const page = (await app.inject("/hosted")).body;
-    assert.match(page, /¥29/); assert.doesNotMatch(page, /publy-studio|publy-personal-annual/);
+    assert.match(page, /¥19/); assert.doesNotMatch(page, /¥29|publy-studio|publy-personal-annual/);
   } finally { await app.close(); await f.close(); }
 });
 
