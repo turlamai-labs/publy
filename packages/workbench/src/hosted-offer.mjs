@@ -2,7 +2,7 @@ const messages = {
  zh: {
   heading: "让 Publy 送进草稿箱",
   detail: "连接一个有草稿接口权限的公众号。确认后，Publy 会把排好的内容送到它的草稿箱。",
-  price: "¥29 / 月",
+  price: "¥19 / 月",
   terms: "每月最多成功投递 30 篇，到期可手动续费。",
   start: "用邮箱开通托管",
   close: "关闭",
@@ -11,7 +11,7 @@ const messages = {
  en: {
   heading: "Send to WeChat drafts with Publy",
   detail: "Connect an Official Account with draft API access. After you confirm, Publy sends the formatted content to its drafts.",
-  price: "¥29 / month",
+  price: "¥19 / month",
   terms: "Up to 30 successful deliveries per month. Renew manually after expiry.",
   start: "Set up hosted delivery by email",
   close: "Close",
