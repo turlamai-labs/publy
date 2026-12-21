@@ -58,3 +58,7 @@ dialog{width:min(500px,calc(100% - 32px));max-height:90vh;overflow:auto;backgrou
  .workspace-actions { width: 100%; }
  .workspace-actions button, #hosted-offer button, #hosted-start { min-height: 44px; }
 }
+
+.langs { display: inline-flex; align-items: center; gap: 2px; border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+.langs button { border: 0; background: transparent; border-radius: 999px; min-height: 32px; padding: 4px 12px; font-size: 12px; line-height: 1; color: var(--muted); cursor: pointer; }
+.langs button[aria-pressed="true"] { background: var(--accent); color: var(--bg); }

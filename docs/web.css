@@ -35,8 +35,7 @@ html.publy-web {
 .publy-web .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px}
 .publy-web header{background:var(--paper);backdrop-filter:none}.publy-web .hosted{background:var(--tint)}
 .publy-web code{background:var(--tint);color:var(--ink);overflow-wrap:anywhere}.publy-web pre code{background:transparent;color:inherit}
-.publy-web .brand-mark{color:var(--on-accent)}.publy-web .langs button{background:transparent;color:var(--muted);border:0}
-.publy-web .langs button[aria-pressed="true"]{background:var(--kit-accent);color:var(--on-accent)}
+.publy-web .brand-mark{color:var(--on-accent)}
 .publy-web .pw-wrap{max-width:860px;margin:auto;padding:24px 24px 64px}.publy-web .pw-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:32px}
 .publy-web .pw-nav a{font-weight:600}.publy-web .pw-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0}
 .publy-web .pw-prose{max-width:75ch}.publy-web .pw-prose h2{margin:40px 0 12px;font-size:24px}.publy-web .pw-prose h3{margin:24px 0 8px;font-size:18px}
@@ -86,10 +85,10 @@ html.publy-web[data-theme="dark"]{--kit-accent:#E08A6B;--kit-accent-hover:#E89E8
 .publy-web a.kit-btn{color:var(--kit-text)}.publy-web a.kit-btn--primary,.publy-web a.kit-btn--primary:hover{color:var(--kit-on-accent)}.publy-web a.kit-btn--secondary{color:var(--kit-text)}
 .publy-web .nav .theme-toggle,.publy-web .pw-nav .theme-toggle{width:42px;min-height:42px;padding:0;border-radius:999px;font-size:15px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
 .publy-web .theme-toggle::before{content:"☾"}.publy-web .theme-toggle[aria-pressed="true"]::before{content:"☀"}
-.publy-web .langs{display:flex;align-items:center;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px}
-.publy-web .langs button{background:transparent;color:var(--muted);border:0;border-radius:999px;min-height:32px;padding:4px 12px;font-size:12.5px}
-.publy-web .pw-actions [data-switch]{background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:999px;min-height:36px;padding:2px 12px;font-size:12.5px}
-.publy-web .pw-actions [data-switch][aria-pressed="true"]{background:var(--kit-accent);color:var(--on-accent);border-color:var(--kit-accent)}
+.publy-web .langs{display:inline-flex;align-items:center;gap:2px;background:var(--kit-bg-elevated);border:1px solid var(--kit-border);border-radius:999px;padding:3px}
+.publy-web .langs button{background:transparent;color:var(--kit-text-2);border:0;border-radius:999px;min-height:32px;padding:4px 12px;font-size:12px;line-height:1;cursor:pointer}
+.publy-web .langs button:hover{color:var(--kit-text)}
+.publy-web .langs button[aria-pressed="true"],.publy-web .langs button[aria-current="true"]{background:var(--kit-accent);color:var(--on-accent)}
 
 /* Static family navigation: keep form control resets and local contrast tokens
    out of the shared navigation chrome. Icon geometry comes from family.css. */
