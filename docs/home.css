@@ -55,22 +55,25 @@ html[lang="zh-CN"] .delivery-hero em { font-style: normal; }
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(.95rem, 2vw, 1.5rem);
 }
+/* One quiet boundary per edge (family design standard §4): the cards lean on
+ * the surface tone difference between media and copy, not stacked hairlines. */
 .delivery-path {
   display: flex;
   flex-direction: column;
   overflow: hidden;
   min-width: 0;
-  border: 1px solid var(--kit-border-strong);
+  border: 1px solid var(--kit-border);
   border-radius: var(--kit-radius-l);
   background: var(--kit-bg-elevated);
 }
 .delivery-path--hosted {
-  border-color: var(--kit-accent-strong);
+  /* Accent stays a whisper, not a neon frame: the paid path is already marked
+   * by the accent illustration, price and primary button. */
+  border-color: color-mix(in srgb, var(--kit-accent-strong) 30%, var(--kit-border));
   scroll-margin-top: 5rem;
 }
 .delivery-media {
   background: var(--kit-bg);
-  border-bottom: 1px solid var(--kit-border);
 }
 .delivery-media-label {
   padding: .65rem 1rem;
@@ -99,7 +102,6 @@ html[lang="zh-CN"] .delivery-hero em { font-style: normal; }
   width: min(100%, 21rem);
   padding: clamp(.85rem, 2.4vw, 1.5rem);
   background: var(--kit-bg-elevated);
-  border: 1px solid var(--kit-border);
   border-radius: var(--kit-radius-m);
   box-shadow: var(--kit-shadow-lift);
 }
