@@ -132,7 +132,8 @@
   (check-equal? (update-artifact-sha256 (update-candidate-artifact (eligible-candidate config manifest)))
                 (make-string 64 #\a))
   ;; The installer URL moves to the edge; the signed size and digest stay.
-  (check-equal? (update-artifact-url (update-candidate-artifact (eligible-candidate config manifest)))
+  (check-equal? (update-artifact-url
+                 (update-candidate-artifact (candidate-on-edge (eligible-candidate config manifest))))
                 (string-append edge-release-base "/desktop-v0.2.0/" filename))
   (check-equal? (update-artifact-size (update-candidate-artifact (eligible-candidate config manifest))) 10)
   ;; A URL that is not a GitHub release asset is left untouched.
