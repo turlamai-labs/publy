@@ -55,7 +55,7 @@ try{
  const page=await context.newPage();const errors=[];page.on("pageerror",e=>errors.push(e.message));
  await page.goto(origin);
  await page.getByRole("heading",{name:"Free workbench"}).waitFor();
- assert.equal(await page.getByText("¥29 / month",{exact:true}).isVisible(),false);
+ assert.equal(await page.getByText("¥19 / month",{exact:true}).isVisible(),false);
  assert.equal(await page.getByRole("link",{name:"Set up hosted delivery by email"}).count(),0);
  await page.locator("#source").fill("# Sample\n\nHello **bold**. $x^2$\n\n$$\\frac{1}{2}$$");
  await page.frameLocator("#preview").locator("strong").waitFor();
@@ -79,7 +79,7 @@ try{
  const source = await page.locator("#source").inputValue();
  await openOffer(page);
  await page.getByRole("dialog",{name:"Send to WeChat drafts with Publy"}).waitFor();
- assert.equal(await page.getByText("¥29 / month",{exact:true}).isVisible(),true);
+ assert.equal(await page.getByText("¥19 / month",{exact:true}).isVisible(),true);
  const [popup] = await Promise.all([
   page.waitForEvent("popup"),
   page.getByRole("link",{name:"Set up hosted delivery by email"}).click()
