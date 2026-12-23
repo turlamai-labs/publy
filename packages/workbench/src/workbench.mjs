@@ -144,11 +144,12 @@ copy.addEventListener("click",async()=>{
 });
 const translateUpdate=installWorkbenchUpdate(()=>lang);
 const translateOffer=installHostedOffer(()=>lang);
-function translate(){const t=strings[lang];document.documentElement.lang=lang==="zh"?"zh-CN":"en";for(const [id,key] of [["stage","stage"],["open-label","open"],["theme-label","theme"],["width-label","width"],["source-label","source"],["preview-label","preview"],["media-label","media"],["folder-label","folder"],["clear-media","clear"],["copy","copy"],["empty-hint","emptyHint"],["load-sample","sample"]])get(id).textContent=t[key];get("language").textContent=lang==="zh"?"EN":"中文";frame.title=t.preview;source.placeholder=t.placeholder;
+function translate(){const t=strings[lang];document.documentElement.lang=lang==="zh"?"zh-CN":"en";for(const [id,key] of [["stage","stage"],["open-label","open"],["theme-label","theme"],["width-label","width"],["source-label","source"],["preview-label","preview"],["media-label","media"],["folder-label","folder"],["clear-media","clear"],["copy","copy"],["empty-hint","emptyHint"],["load-sample","sample"]])get(id).textContent=t[key];for(const [value,button] of Object.entries(langButtons))button.setAttribute("aria-pressed",String(lang===value));frame.title=t.preview;source.placeholder=t.placeholder;
  get("format-label").textContent=t.format;
  format.options[0].textContent=t.article;format.options[1].textContent=t.cards;
  if(format.value==="cards"){get("theme-label").textContent=t.cardTheme;get("preview-label").textContent=t.cardPreview;}
  translateUpdate();translateOffer();render();}
-get("language").addEventListener("click",()=>{lang=lang==="zh"?"en":"zh";translate();});
+const langButtons={en:get("lang-en"),zh:get("lang-zh")};
+for(const [value,button] of Object.entries(langButtons))button.addEventListener("click",()=>{if(lang!==value){lang=value;translate();}});
 draftDialog=installDraftDialog({getPreview:()=>source.value.trim()?currentPreview:null,getLanguage:()=>lang});
 translate();
