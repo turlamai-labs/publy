@@ -1,10 +1,18 @@
 #lang racket/base
 (require glaze glaze/update (only-in net/url-connect current-https-protocol) openssl racket/file racket/match racket/path
+         (only-in racket/string string-prefix?)
          "deadline.rkt" "update-trust.rkt" "version.rkt")
 (provide make-update-routes desktop-artifact-name eligible-candidate release-asset-url desktop-max-artifact-size desktop-manifest-url)
 
 (define desktop-manifest-url "https://publy.jrtx.site/desktop/update-manifest.json")
 (define desktop-max-artifact-size (* 150 1024 1024))
+(define github-release-base "https://github.com/turlamai/publy/releases/download")
+;; dl.jrtx.site is a Cloudflare worker in front of the GitHub release: the
+;; same file, served from a node that is reachable from mainland China.
+;; The installer is fetched from there first; GitHub remains the fallback.
+;; Nothing about trust changes, because the size and SHA-256 that glaze
+;; verifies come from the signed manifest whichever host delivered the file.
+(define edge-release-base "https://dl.jrtx.site/turlamai/publy/releases/download")
 (define (extension platform arch)
   (match (list platform arch)
     ['(macos arm64) 'dmg]
@@ -16,6 +24,26 @@
   (and ext (format "publy-desktop-~a-~a-~a.~a" version platform arch ext)))
 (define (release-asset-url version filename)
   (format "https://github.com/turlamai/publy/releases/download/desktop-v~a/~a" version filename))
+
+;; The same candidate with the installer URL moved to the download edge.
+;; Only GitHub release asset URLs are moved; any other URL is kept as is.
+(define (candidate-on-edge candidate)
+  (define artifact (update-candidate-artifact candidate))
+  (struct-copy update-candidate candidate
+    [artifact (struct-copy update-artifact artifact
+                 [url (if (string-prefix? (update-artifact-url artifact) github-release-base)
+                          (string-append edge-release-base
+                                         (substring (update-artifact-url artifact)
+                                                    (string-length github-release-base)))
+                          (update-artifact-url artifact))])]))
+
+;; Downloads through the edge and falls back to GitHub when the edge
+;; cannot deliver the file. glaze stages the transfer and places the file
+;; atomically, so a failed attempt leaves the destination untouched.
+(define (download-update-via-edge config candidate destination)
+  (with-handlers ([exn:fail? (lambda (_) (download-update config candidate destination))])
+    (download-update config (candidate-on-edge candidate) destination)))
+
 (define (eligible-candidate config manifest)
   (define candidate (select-update config manifest))
   (when candidate
@@ -83,7 +111,7 @@
                (make-directory* root)
                (set! location (make-temporary-file "Publy-update~a" 'directory root))
                (define destination (build-path location (desktop-artifact-name version platform arch)))
-               (download-update config candidate destination)
+               (download-update-via-edge config candidate destination)
                (set! completed? #t)
                (hasheq 'status "downloaded" 'path (path->string destination))]
               [else (state "changed")]))
@@ -101,7 +129,16 @@
                                     (make-string 64 #\a) 10 'deb '() #f))
   (define manifest (update-manifest desktop-app-id test-version 1 'stable "2026-11-27T00:00:00Z" "0.1.0" #f #f 100 (list artifact)))
   (define config (updater-config desktop-app-id "0.1.0" 'stable 'linux 'x64 #f #f 0 desktop-max-artifact-size))
-  (check-equal? (update-candidate-artifact (eligible-candidate config manifest)) artifact)
+  (check-equal? (update-artifact-sha256 (update-candidate-artifact (eligible-candidate config manifest)))
+                (make-string 64 #\a))
+  ;; The installer URL moves to the edge; the signed size and digest stay.
+  (check-equal? (update-artifact-url
+                 (update-candidate-artifact (candidate-on-edge (eligible-candidate config manifest))))
+                (string-append edge-release-base "/desktop-v0.2.0/" filename))
+  (check-equal? (update-artifact-size (update-candidate-artifact (eligible-candidate config manifest))) 10)
+  ;; A URL that is not a GitHub release asset is left untouched.
+  (define other (update-candidate manifest (struct-copy update-artifact artifact [url "https://other.example/a.deb"])))
+  (check-equal? (update-artifact-url (update-candidate-artifact (candidate-on-edge other))) "https://other.example/a.deb")
   (check-false (eligible-candidate (struct-copy updater-config config [current-version test-version]) manifest))
   (check-false (eligible-candidate (struct-copy updater-config config [platform 'windows]) manifest))
   (check-exn exn:fail? (lambda () (eligible-candidate config (struct-copy update-manifest manifest [application-id "other"]))))
