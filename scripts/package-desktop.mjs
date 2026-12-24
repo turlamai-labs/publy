@@ -38,8 +38,15 @@ if(release){
   signArgs.push("--sign",identity);
  }else if(process.platform==="win32"){
   const thumbprint=process.env.PUBLY_WINDOWS_CERT_THUMBPRINT??"";
-  if(!/^[0-9a-f]{40}$/i.test(thumbprint))throw Error("A Windows Authenticode certificate thumbprint is required");
-  signArgs.push("--sign",thumbprint);
+  if(/^[0-9a-f]{40}$/i.test(thumbprint)){
+   signArgs.push("--sign",thumbprint);
+  }else if(process.env.PUBLY_UNSIGNED_RELEASE_APPROVED==="true"){
+   // Family Authenticode is an opt-in that is not enabled; an unsigned
+   // production MSI needs this explicit approval, never a silent fallback.
+   console.log("PUBLY WINDOWS PRODUCTION ARTIFACT IS UNSIGNED (PUBLY_UNSIGNED_RELEASE_APPROVED=true)");
+  }else{
+   throw Error("A Windows Authenticode thumbprint is required (or set PUBLY_UNSIGNED_RELEASE_APPROVED=true explicitly)");
+  }
  }
 }else if(process.platform==="darwin"){
  signArgs.push("--sign","-");
@@ -68,7 +75,7 @@ try{
   run("xcrun",["stapler","staple",staged]);
   run("xcrun",["stapler","validate",staged]);
   run("codesign",["--verify","--strict",staged]);
- }else if(release&&process.platform==="win32"){
+ }else if(release&&process.platform==="win32"&&signArgs.includes("--sign")){
   run("signtool.exe",["verify","/pa","/all","/tw",staged]);
   run("pwsh",["-NoProfile","-NonInteractive","-Command",
      "if ((Get-AuthenticodeSignature -LiteralPath $env:PUBLY_SIGNED_MSI).SignerCertificate.Thumbprint -ne $env:PUBLY_WINDOWS_CERT_THUMBPRINT) { exit 1 }"],

@@ -6,7 +6,7 @@
 
 (define args (current-command-line-arguments))
 (unless (= (vector-length args) 2)
-  (error 'manifest "Usage: racket scripts/make-desktop-update-manifest.rkt <artifact-dir> <private.pem>"))
+  (error 'manifest "Usage: racket scripts/make-update-manifest.rkt <artifact-dir> <private.pem>"))
 (define folder (vector-ref args 0))
 (define private (vector-ref args 1))
 (unless (and (string? update-public-key-pem) (string? update-key-id))
@@ -30,9 +30,13 @@
 (define signed (open-output-bytes))
 (write-signed-update-manifest manifest private update-key-id #:password (getenv "PUBLY_SIGNING_PASSWORD") signed)
 (define bytes (get-output-bytes signed))
-(call-with-embedded-update-key
- (lambda (public)
-   (void (verify-signed-update-manifest (open-input-bytes bytes) public #:key-id update-key-id))))
+;; Fail-closed trust-root guard: the signing key must pair with the embedded
+;; verification key, or nothing is written.
+(define (check-update-signing-key payload)
+  (call-with-embedded-update-key
+   (lambda (public)
+     (verify-signed-update-manifest (open-input-bytes payload) public #:key-id update-key-id))))
+(check-update-signing-key bytes)
 (call-with-output-file (build-path folder "update-manifest.json")
   (lambda (out) (void (write-bytes bytes out)))
   #:exists 'error)

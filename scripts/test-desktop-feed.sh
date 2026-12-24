@@ -22,12 +22,12 @@ writeFileSync(target,trust
 JS
 (
  cd "$fixture/source"
- if racket scripts/make-desktop-update-manifest.rkt "$assets" "$fixture/other.pem"; then
+ if racket scripts/make-update-manifest.rkt "$assets" "$fixture/other.pem"; then
    printf '%s\n' 'Unexpectedly signed the feed with a key different from the embedded key' >&2
    exit 1
  fi
  test ! -e "$assets/update-manifest.json"
- racket scripts/make-desktop-update-manifest.rkt "$assets" "$fixture/key.pem"
+ racket scripts/make-update-manifest.rkt "$assets" "$fixture/key.pem"
  racket scripts/check-desktop-update-feed.rkt "$assets"
  linux="$(find "$assets" -maxdepth 1 -name '*.deb' -print -quit)"
  printf '%s' 'altered' >> "$linux"

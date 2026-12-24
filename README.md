@@ -22,7 +22,7 @@ Publy is listed in [Obsidian Community Plugins](https://community.obsidian.md/pl
 
 ## Start here
 
-CLI, default themes, Obsidian and self-hosting remain free under their existing licences. Hosted Personal costs ¥29 per calendar month, with manual renewal.
+CLI, default themes, Obsidian and self-hosting remain free under their existing licences. Hosted Personal costs ¥19 per calendar month, with manual renewal.
 
 | Path | Time | You need |
 | --- | --- | --- |
@@ -53,6 +53,18 @@ publy publish article.md --format article --account me  # only after approval: c
 For text cards, write `## cover` / `## point` / `## list` / `## ending` sections. Supply `--caption` or `--caption-file` (or place the caption before the first section). Use `--format cards` for check, preview and publish; specify `--account` and authorize draft creation. Note properties never select the format.
 
 Full manual: [English manual](docs/guide.md) · [中文手册](docs/guide.zh-CN.md) · Theme gallery: [themes.publy.jrtx.site](https://themes.publy.jrtx.site/)
+
+## Install
+
+Desktop installers ship from [GitHub releases](https://github.com/turlamai/publy/releases) under the `desktop-v*` tags, named `publy-desktop-<version>-<platform>-<arch>` with `.dmg` (macOS arm64), `.msi` (Windows x64) and `.deb` (Linux x64) suffixes. Each installer has a `.sha256` sidecar; verify it before trusting a download:
+
+```bash
+shasum -a 256 -c publy-desktop-<version>-macos-arm64.dmg.sha256
+```
+
+macOS builds are Developer ID signed and notarized, so Gatekeeper opens them without warnings. Windows installers are unsigned until the family enables Authenticode — expect a SmartScreen prompt and rely on the checksum. The app updates itself through the signed update feed at `publy.jrtx.site/desktop/update-manifest.json`.
+
+To build from source instead, follow [packages/desktop/README.md](packages/desktop/README.md) (Racket, Glaze, Node and pnpm; `node scripts/package-desktop.mjs` for a local candidate).
 
 ## Payment integration checks
 
