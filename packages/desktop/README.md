@@ -70,7 +70,7 @@ Ed25519-signed feed and the DEB digest. Build and accept each final installer
 before staging the feed.
 
 Collect the three accepted production installers in a directory and run
-`racket scripts/make-desktop-update-manifest.rkt <artifacts> <private.pem>`.
+`racket scripts/make-update-manifest.rkt <artifacts> <private.pem>`.
 A private key that differs from the embedded public key cannot write the
 manifest. Run `racket scripts/check-desktop-update-feed.rkt <artifacts>` to
 check all three staged installers. The signed manifest's canonical address is

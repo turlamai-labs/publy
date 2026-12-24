@@ -11,23 +11,25 @@ cp "$source_assets"/publy-desktop-* "$assets/"
 openssl genpkey -algorithm ED25519 -out "$fixture/key.pem"
 openssl pkey -in "$fixture/key.pem" -pubout -out "$fixture/public.pem"
 openssl genpkey -algorithm ED25519 -out "$fixture/other.pem"
-stage="$fixture/source/packages/desktop/update-trust.rkt"
+stage="$fixture/source/packages/desktop/update.rkt"
 node --input-type=module - "$stage" "$fixture/public.pem" <<'JS'
 import {readFileSync,writeFileSync} from "node:fs";
 const [, , target, key]=process.argv;
 const trust=readFileSync(target,"utf8");
-writeFileSync(target,trust
+const patched=trust
  .replace(/^\(define update-public-key-pem .*\)$/m,"(define update-public-key-pem "+JSON.stringify(readFileSync(key,"utf8"))+")")
- .replace(/^\(define update-key-id .*\)$/m,'(define update-key-id "acceptance")'));
+ .replace(/^\(define update-key-id .*\)$/m,'(define update-key-id "acceptance")');
+if(patched===trust){console.error("fixture rewrite matched nothing — trust-root defines moved?");process.exit(1);}
+writeFileSync(target,patched);
 JS
 (
  cd "$fixture/source"
- if racket scripts/make-desktop-update-manifest.rkt "$assets" "$fixture/other.pem"; then
+ if racket scripts/make-update-manifest.rkt "$assets" "$fixture/other.pem"; then
    printf '%s\n' 'Unexpectedly signed the feed with a key different from the embedded key' >&2
    exit 1
  fi
  test ! -e "$assets/update-manifest.json"
- racket scripts/make-desktop-update-manifest.rkt "$assets" "$fixture/key.pem"
+ racket scripts/make-update-manifest.rkt "$assets" "$fixture/key.pem"
  racket scripts/check-desktop-update-feed.rkt "$assets"
  linux="$(find "$assets" -maxdepth 1 -name '*.deb' -print -quit)"
  printf '%s' 'altered' >> "$linux"
