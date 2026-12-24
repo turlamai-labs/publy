@@ -46,8 +46,8 @@ pnpm install --frozen-lockfile && pnpm -r build
 ```bash
 publy config set server https://your-server.example          # 服务器地址
 publy config set media_dirs "D:/Notes/0.asset/media"     # 附件目录，多个用逗号分隔
-publy account add 图兰智 --app-id wx... --author 吉人 --theme claude
-publy account add 另一个号 --theme medium                  # 多账号逐个 add
+publy account add 主号 --app-id wx... --author 你的署名 --theme claude
+publy account add 小号 --theme medium                  # 多账号逐个 add
 publy account list
 ```
 
@@ -57,11 +57,11 @@ publy account list
 {
   "server": "https://your-server.example",
   "api_key": "...",
-  "default_account": "图兰智",
+  "default_account": "主号",
   "media_dirs": ["D:/Notes/0.asset/media"],
   "accounts": [
-    { "name": "图兰智", "app_id": "wx...", "author": "吉人", "theme": "claude" },
-    { "name": "另一个号", "theme": "medium" }
+    { "name": "主号", "app_id": "wx...", "author": "你的署名", "theme": "claude" },
+    { "name": "小号", "theme": "medium" }
   ]
 }
 ```
@@ -97,7 +97,7 @@ CLI 会将 Key 保存到本机配置。请妥善保管配置文件。
 {
   "port": 8081,
   "apiKey": "与客户端一致",
-  "accounts": [{ "name": "图兰智", "appId": "wx...", "appSecret": "..." }]
+  "accounts": [{ "name": "主号", "appId": "wx...", "appSecret": "..." }]
 }
 ```
 
@@ -106,7 +106,7 @@ CLI 会将 Key 保存到本机配置。请妥善保管配置文件。
 ## 发布文章
 
 ```bash
-publy publish article.md --format article --account 图兰智
+publy publish article.md --format article --account 主号
 ```
 
 就这一条。渲染（主题 + 代码高亮 + 链接转脚注 + Obsidian 语法）全部自动完成，产物进公众号草稿箱，**请在后台核对草稿并按账号实际权限发布或群发**；不能根据投递结果推断公开发布成功。
@@ -198,7 +198,7 @@ publy render article.md -o out.html   # 只要 HTML
 
 ```bash
 publy card post.md --preview    # 浏览器打开拼版预览（全部卡片 + 配文）
-publy publish post.md --format cards --account 图兰智  # 核对账号后投递到草稿箱
+publy publish post.md --format cards --account 主号  # 核对账号后投递到草稿箱
 ```
 
 ## 主题
