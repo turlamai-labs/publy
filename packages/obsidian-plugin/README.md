@@ -1,6 +1,6 @@
 # Publy for Obsidian
 
-A desktop Obsidian client for [Publy](https://github.com/turlamai/publy): preview a Markdown article, copy styled rich text, or deliver an article/image-post **draft** to a WeChat Official Account through your configured Publy server and the official API. Draft delivery is not public posting or mass-send.
+A desktop Obsidian client for [Publy](https://github.com/turlamai-labs/publy): preview a Markdown article, copy styled rich text, or deliver an article/image-post **draft** to a WeChat Official Account through your configured Publy server and the official API. Draft delivery is not public posting or mass-send.
 
 [User guide](../../docs/USER-GUIDE.md) · [简体中文](../../docs/USER-GUIDE.zh-CN.md) · [Privacy](../../docs/privacy.md) · [License](../../LICENSE)
 
@@ -20,9 +20,9 @@ Use HTTPS or a trusted private tunnel; keep the WeChat AppSecret on the server. 
 
 ## Installation
 
-Install Publy from [Obsidian Community](https://community.obsidian.md/plugins/publy). For manual installation, copy `main.js`, `manifest.json`, and `styles.css` from the same plugin version on [GitHub Releases](https://github.com/turlamai/publy/releases) into your vault's `.obsidian/plugins/publy/` directory and enable the plugin. The bundle includes the offline renderer and fonts.
+Install Publy from [Obsidian Community](https://community.obsidian.md/plugins/publy). For manual installation, copy `main.js`, `manifest.json`, and `styles.css` from the same plugin version on [GitHub Releases](https://github.com/turlamai-labs/publy/releases) into your vault's `.obsidian/plugins/publy/` directory and enable the plugin. The bundle includes the offline renderer and fonts.
 
-Publy is listed in the official Obsidian Community directory. The directory installer downloads only `main.js`, `manifest.json` and `styles.css`; each release also attaches a ZIP for manual installation and `SHA256SUMS.txt` for verification. The plugin reads local media and optional theme files, writes temporary render output, and its bundle exceeds the 5 MB Obsidian Sync Standard per-file limit. A simulated three-file install is checked in CI; directory installation on a pristine vault is tracked in [#14](https://github.com/turlamai/publy/issues/14).
+Publy is listed in the official Obsidian Community directory. The directory installer downloads only `main.js`, `manifest.json` and `styles.css`; each release also attaches a ZIP for manual installation and `SHA256SUMS.txt` for verification. The plugin reads local media and optional theme files, writes temporary render output, and its bundle exceeds the 5 MB Obsidian Sync Standard per-file limit. A simulated three-file install is checked in CI; directory installation on a pristine vault is tracked in [#14](https://github.com/turlamai-labs/publy/issues/14).
 
 For source development: use Node.js 22+, pnpm 11, `pnpm install --frozen-lockfile`, and `pnpm -r build`. Built plugin files are in `packages/obsidian-plugin/dist/`; the simulated smoke script is `node scripts/verify-plugin.mjs` at the repository root. This smoke script is not actual Obsidian desktop acceptance.
 
@@ -44,7 +44,7 @@ The plugin entry point is `src/main.ts` (the controller: settings load, registra
 
 ## Report an issue
 
-Open an [issue](https://github.com/turlamai/publy/issues) with plugin version, Obsidian version, OS, installation method, reproducible steps and redacted output. Never attach API keys, AppSecrets or private notes.
+Open an [issue](https://github.com/turlamai-labs/publy/issues) with plugin version, Obsidian version, OS, installation method, reproducible steps and redacted output. Never attach API keys, AppSecrets or private notes.
 
 
 ## Explicit draft options

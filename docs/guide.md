@@ -11,7 +11,7 @@ For [official hosted delivery](https://publy.jrtx.site/hosted.html), use the cur
 Use Node.js 22+ and pnpm, as declared by the repository:
 
 ```sh
-git clone https://github.com/turlamai/publy.git
+git clone https://github.com/turlamai-labs/publy.git
 cd publy
 pnpm install --frozen-lockfile
 pnpm -r build

@@ -56,7 +56,7 @@ jobs:
           variant: CS
       - uses: actions/checkout@v4
         with:
-          repository: turlamai/glaze
+          repository: turlamai-labs/glaze
           ref: ba2442bb001910d20bca41d0de876e58d6341b63
           path: .deps/glaze
       - if: runner.os == 'Linux'
@@ -103,7 +103,7 @@ jobs:
           variant: CS
       - uses: actions/checkout@v4
         with:
-          repository: turlamai/glaze
+          repository: turlamai-labs/glaze
           ref: ba2442bb001910d20bca41d0de876e58d6341b63
           path: .deps/glaze
       - run: raco pkg install --auto --batch --no-docs --link .deps/glaze

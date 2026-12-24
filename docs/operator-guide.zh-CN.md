@@ -51,4 +51,4 @@ sudo python3 -c 'import json; print(json.load(open("/etc/publy/server.json"))["a
 - 管理员 key、AppSecret、草稿数据和日志都应保密，不要放到公开反馈中。
 - 源码提供的服务模板默认只监听本机；要开放服务，仍需配置身份验证、HTTPS 和网络访问控制。托管、备份留存、客户删除和商户准入尚需发布验收。
 
-非敏感问题可通过 [GitHub Issues](https://github.com/turlamai/publy/issues) 反馈，并使用合成内容说明版本与复现步骤。
+非敏感问题可通过 [GitHub Issues](https://github.com/turlamai-labs/publy/issues) 反馈，并使用合成内容说明版本与复现步骤。

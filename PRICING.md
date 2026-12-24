@@ -35,7 +35,7 @@ There is no recurring debit agreement, renewal scheduler or cancellation step ne
 
 ## Authorization decision for implementation
 
-Decision revision: `2026-10-auth-1` (2026-10-23). This is a service design, not evidence of a deployed subscription. Permit [owns credential semantics](https://github.com/turlamai/permit/blob/main/docs/entitlement-v1.md); the product owns identity, quota and request admission.
+Decision revision: `2026-10-auth-1` (2026-10-23). This is a service design, not evidence of a deployed subscription. Permit [owns credential semantics](https://github.com/turlamai-labs/permit/blob/main/docs/entitlement-v1.md); the product owns identity, quota and request admission.
 
 - **Hosted right:** Commerce's explicit issuer path produces a Protocol v1 `entitlement` scoped only to this hosted service and its paid plan. Bind it to the authenticated account's opaque stable subject (`subject.type="account"`). Set `use_expires_at=paid_through`, `activation_required=false`, `installation_id=null`, `updates_through=null` and `features_through=null`; use explicit plan/service grants. No desktop activation lease or hardware/device limit is needed for an already online service.
 - **Server enforcement:** the hosted service verifies the signed credential and product/subject scope against trusted server time, then checks the current authoritative entitlement revision, refund/suspension state and atomic account quota. Check before accepting a new billable request and before a queued job starts. An old signed snapshot, a client boolean, a checkout redirect or a copied API token is insufficient. A session authenticates the caller; it does not itself grant paid rights.
@@ -49,6 +49,6 @@ Complete idempotent publishing, duplicate prevention, credential rotation, revoc
 
 Before the first sale, #17 must prove signed Direct decision-to-Permit issuance, product/account/request binding, provider period handling, active-period purchase refusal, expiry and later purchase, supported refund-to-withdrawal behavior and offer allowlisting. A page return grants no rights; a fresh authenticated access decision is required. The basic page-pay sandbox, including its monthly and refund tests, does not validate the Direct adapter. Do not fabricate payment events from an unbound `ALLOW` response or assume the old refund API applies to Direct. Merchant approval, contract acceptance and application review remain separate gates; configuring production keys does not pass them.
 
-Execution entry: [issue #7](https://github.com/turlamai/publy/issues/7). Complete this bounded slice before expanding commercial features.
+Execution entry: [issue #7](https://github.com/turlamai-labs/publy/issues/7). Complete this bounded slice before expanding commercial features.
 
-Portfolio role and shared boundaries: [PORTFOLIO](https://github.com/turlamai/turlamai.github.io/blob/master/PORTFOLIO.md).
+Portfolio role and shared boundaries: [PORTFOLIO](https://github.com/turlamai-labs/turlamai.github.io/blob/master/PORTFOLIO.md).

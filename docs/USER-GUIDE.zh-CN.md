@@ -8,7 +8,7 @@
 
 CLI、默认主题、Obsidian 和自托管按现行许可证保持免费。公开托管购买已开放（Personal ¥19/月，不自动续费）；不销售无限量套餐。
 
-可以在 [Obsidian 社区插件](https://community.obsidian.md/plugins/publy)里安装或更新 Publy。[独立桌面应用](https://github.com/turlamai/publy/issues/118)处于候选包验收阶段，暂未提供公开安装包。
+可以在 [Obsidian 社区插件](https://community.obsidian.md/plugins/publy)里安装或更新 Publy。[独立桌面应用](https://github.com/turlamai-labs/publy/issues/118)处于候选包验收阶段，暂未提供公开安装包。
 
 ## 第一次使用：不用懂服务器
 
@@ -102,7 +102,7 @@ CLI 和插件在读取完公式、SVG 与卡片渲染中间文件后会清理这
 
 ## 获得帮助
 
-在 [GitHub Issues](https://github.com/turlamai/publy/issues) 反馈，中文或英文均可。提供版本、系统与架构、安装渠道、复现步骤、预期和实际结果。先用合成样本复现；不要附上密钥、授权文件、数据库、原始私密文档或完整日志。公开支持不承诺响应时限。
+在 [GitHub Issues](https://github.com/turlamai-labs/publy/issues) 反馈，中文或英文均可。提供版本、系统与架构、安装渠道、复现步骤、预期和实际结果。先用合成样本复现；不要附上密钥、授权文件、数据库、原始私密文档或完整日志。公开支持不承诺响应时限。
 
 ## 深入阅读
 

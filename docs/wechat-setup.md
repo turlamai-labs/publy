@@ -70,6 +70,6 @@ On a shared computer, click “Clear this tab”, then close it. Keep your Publy
 | Buyer and seller are the same | A receiving Alipay account cannot pay itself. Leave the cashier; an authorized different real buyer must perform any payment test. A new Publy account will not fix this |
 | New computer | Use the same server address and original Publy Key to recover the same binding and rights; do not bind or buy again |
 
-For help, provide version, OS, error code and a redacted screenshot through [Issues](https://github.com/turlamai/publy/issues). Do not upload AppSecret, API keys, personal payment details or full logs. Handle paid-order information only through a private support channel verified with the operator.
+For help, provide version, OS, error code and a redacted screenshot through [Issues](https://github.com/turlamai-labs/publy/issues). Do not upload AppSecret, API keys, personal payment details or full logs. Handle paid-order information only through a private support channel verified with the operator.
 
 [Full user guide](USER-GUIDE.md) · [Privacy](privacy.md) · [Terms](terms.md)

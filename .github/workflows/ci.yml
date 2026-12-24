@@ -32,12 +32,12 @@ jobs:
           version: stable
       - uses: actions/checkout@v4
         with:
-          repository: turlamai/permit
+          repository: turlamai-labs/permit
           ref: bba48fd460de6602d1d62afe7644c0ebd2dd62e6
           path: .deps/permit
       - uses: actions/checkout@v4
         with:
-          repository: turlamai/commerce
+          repository: turlamai-labs/commerce
           ref: 9ebb962aedcd85687d7206984354181d81d64406
           path: .deps/commerce
       - run: raco pkg install --auto --batch --no-docs --name permit .deps/permit
@@ -114,7 +114,7 @@ jobs:
       - name: Check out pinned Permit verifier
         uses: actions/checkout@v4
         with:
-          repository: turlamai/permit
+          repository: turlamai-labs/permit
           ref: bba48fd460de6602d1d62afe7644c0ebd2dd62e6
           path: .deps/permit
       - name: Install websocket and Permit test dependencies

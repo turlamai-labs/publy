@@ -143,7 +143,7 @@ jobs:
           retention-days: 7
 
   attest-candidates:
-    if: github.repository == 'turlamai/publy' && github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.repository == 'turlamai-labs/publy' && github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: portable-probe
     runs-on: ubuntu-latest
     permissions:

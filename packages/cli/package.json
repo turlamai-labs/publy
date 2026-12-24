@@ -29,7 +29,7 @@
   "license": "AGPL-3.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/turlamai/publy.git"
+    "url": "git+https://github.com/turlamai-labs/publy.git"
   },
   "engines": {
     "node": ">=22"

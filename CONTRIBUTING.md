@@ -39,8 +39,8 @@ raco pkg install --auto --batch websocket
 raco test racket
 ```
 
-Commerce shadow verification needs pinned `turlamai/permit` and
-`turlamai/commerce` checkouts and runs
+Commerce shadow verification needs pinned `turlamai-labs/permit` and
+`turlamai-labs/commerce` checkouts and runs
 `node scripts/verify-commerce-shadow.mjs` with `COMMERCE_ROOT` /
 `PERMIT_ROOT` set.
 

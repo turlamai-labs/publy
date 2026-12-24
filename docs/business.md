@@ -34,8 +34,8 @@ Permit/Commerce gate; it is not permission to charge money.
   enforcement, publicly reachable provider callbacks, merchant admission or
   service operations.
 - **Decision.** Checkout and paid admission stay closed until #17 and the
-  upstream gates [commerce#27](https://github.com/turlamai/commerce/issues/27)
-  and [permit#15](https://github.com/turlamai/permit/issues/15) are satisfied,
+  upstream gates [commerce#27](https://github.com/turlamai-labs/commerce/issues/27)
+  and [permit#15](https://github.com/turlamai-labs/permit/issues/15) are satisfied,
   the fixed-egress pilot in #8 and readiness items in #7 are accepted, and
   retention, backup and merchant terms are published. Free paths remain
   available; no price, purchase link or availability claim may be published
