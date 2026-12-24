@@ -82,7 +82,7 @@ image-and-caption drafts, and the owner checked their appearance. A separate
 isolated synthetic backup rehearsal verified authenticated encryption, key
 recovery, SQLite integrity and restored-job quarantine. These are partial
 checks, not a production backup system or hosted commercial acceptance. See
-[issue #8](https://github.com/turlamai/publy/issues/8) for the evidence and
+[issue #8](https://github.com/turlamai-labs/publy/issues/8) for the evidence and
 remaining limitations. The checklist below is not yet complete; public sales
 remain closed pending the gates in PRICING.
 
@@ -112,7 +112,7 @@ construct a parallel runbook file.
 
 | Thing | Location | In git? |
 | --- | --- | --- |
-| Code (server, CLI, plugin, gateway) | this repo → `github.com/turlamai/publy` | ✅ |
+| Code (server, CLI, plugin, gateway) | this repo → `github.com/turlamai-labs/publy` | ✅ |
 | Operator config (apiKey, accounts, secretKey) | `~/.publy/server.json` on the server | ❌ back it up |
 | **Users, API keys, orders** | `~/.publy/server-data/users.db` (SQLite) | ❌ back it up |
 | Audit trail (the event gateway reads this) | `~/.publy/server-data/history.jsonl` | ❌ back it up |

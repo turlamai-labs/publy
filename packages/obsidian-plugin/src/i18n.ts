@@ -49,8 +49,8 @@ const STRINGS: Record<string, { zh: string; en: string }> = {
   hostedLink: { zh: "查看托管方案", en: "View hosted delivery" },
   selfHostedLink: { zh: "查看自部署指南", en: "View self-hosting guide" },
   selfHostedUrl: {
-    zh: "https://github.com/turlamai/publy/blob/main/docs/guide.zh-CN.md#自托管服务器",
-    en: "https://github.com/turlamai/publy/blob/main/docs/guide.md#configure-your-server",
+    zh: "https://github.com/turlamai-labs/publy/blob/main/docs/guide.zh-CN.md#自托管服务器",
+    en: "https://github.com/turlamai-labs/publy/blob/main/docs/guide.md#configure-your-server",
   },
   guideLink: { zh: "公众号连接指南", en: "Connect a WeChat Official Account" },
   setServer: { zh: "Server 地址", en: "Server URL" },

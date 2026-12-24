@@ -173,7 +173,7 @@ export function purchasePage(publicIp = "你的服务器公网 IP"): string {
   <div style="text-align:center;margin-top:28px;font-size:12px;color:var(--text-3);line-height:2">
     本地排版永久免费、无需注册 · 草稿投递：托管 ¥19/月，或自托管（软件免费，需自备带固定公网 IP 的服务器）<br>
     仅走微信公众号官方 API · AppSecret 加密存储永不下发<br>
-    <a href="https://github.com/turlamai/publy">GitHub</a> · <a href="https://themes.publy.jrtx.site">主题画廊</a> · <a href="https://publy.jrtx.site">publy.jrtx.site</a>
+    <a href="https://github.com/turlamai-labs/publy">GitHub</a> · <a href="https://themes.publy.jrtx.site">主题画廊</a> · <a href="https://publy.jrtx.site">publy.jrtx.site</a>
   </div>
 </div>
 <script>
@@ -344,7 +344,7 @@ ${available ? `<form class="card" id="buy" >
   <div id="lk-out" class="small" role="status" aria-live="polite" style="margin-top:10px"></div>
   <p class="small" style="margin-top:12px;color:var(--kit-text-2)">${manualRecoveryGuidance(supportContact, portalUrl)}</p>
 </div>
-<p class="foot"><a href="/setup">连接公众号</a> · <a href="https://publy.jrtx.site/wechat.html?lang=zh">首次使用与恢复</a> · 运营者：Publy · <a href="https://github.com/turlamai/publy/blob/main/PRICING.md">定价与服务说明</a> · <a href="https://publy.jrtx.site/terms.html?lang=zh">服务条款</a> · <a href="https://publy.jrtx.site/privacy.html?lang=zh">隐私说明</a></p>
+<p class="foot"><a href="/setup">连接公众号</a> · <a href="https://publy.jrtx.site/wechat.html?lang=zh">首次使用与恢复</a> · 运营者：Publy · <a href="https://github.com/turlamai-labs/publy/blob/main/PRICING.md">定价与服务说明</a> · <a href="https://publy.jrtx.site/terms.html?lang=zh">服务条款</a> · <a href="https://publy.jrtx.site/privacy.html?lang=zh">隐私说明</a></p>
 </main>
 <script>
 try { sessionStorage.removeItem('publy_hosted_api_key'); } catch (_) {}

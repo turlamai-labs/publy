@@ -63,7 +63,7 @@ private and no npm Registry release is planned. A small Racket standalone CLI
 probe exists, but it is not feature-complete. Users install audited OS
 archives from GitHub Releases, not npm/pnpm/raco. A Racket rewrite of the
 renderer was measured and declined in favor of the packaged TypeScript CLI
-([#18](https://github.com/turlamai/publy/issues/18)).
+([#18](https://github.com/turlamai-labs/publy/issues/18)).
 See [distribution policy](distribution.md).
 
 **Obsidian — released and listed.** Source and the latest public Release are
@@ -78,7 +78,7 @@ directory review result and a pristine-vault install from the listing. The
 bundle stays above the 5 MB Obsidian Sync Standard per-file limit.
 
 **Portable CLI — released.** Publy CLI 1.1.0 is public
-([release](https://github.com/turlamai/publy/releases/tag/cli-v1.1.0),
+([release](https://github.com/turlamai-labs/publy/releases/tag/cli-v1.1.0),
 2026-12-12): a Developer ID signed and notarized macOS ARM64 DMG, a
 self-signed Windows x64 ZIP and a Linux x64 archive, with SHA-256 checksums;
 the Windows and Linux archives carry GitHub build provenance. Each final file
@@ -87,7 +87,7 @@ user-installed Node (#18), and the website links all three. The Windows
 signature is not a trusted publisher identity. Real payment and real Official
 Account delivery remain the owner's next test (#18, #119).
 
-**CLI development after 1.1.0** ([#144](https://github.com/turlamai/publy/issues/144)).
+**CLI development after 1.1.0** ([#144](https://github.com/turlamai-labs/publy/issues/144)).
 Default preview retention is limited to the latest five per user and temp
 root. Formula attachments share one directory per render. The published CLI
 still requires manual preview cleanup.
@@ -113,15 +113,15 @@ are **implementation history**, not acceptance of current production gates.
 ## Editor-neutral customer experience / 跨编辑器客户体验 — 2026-10-30
 
 Publy focuses its human experience on Obsidian. The editor-independent CLI and official skill share one explicit operation parameter contract. Note properties no longer control publication; there is no Typora-specific expansion or publishing-companion plan. Prioritize source/media fidelity, offline preview/check, explicit selected-account draft delivery and verified outcomes.
-See [product UX #25](https://github.com/turlamai/publy/issues/25),
-[interop/format evidence #26](https://github.com/turlamai/publy/issues/26),
+See [product UX #25](https://github.com/turlamai-labs/publy/issues/25),
+[interop/format evidence #26](https://github.com/turlamai-labs/publy/issues/26),
 [EN](editor-workflows.md) and [中文](editor-workflows.zh-CN.md).
 Native no-npm clean-install, real editors/OS tests and hosted billing are still
 explicit gates.
 
 ## Current execution boundary / 当前执行边界 — 2026-10-23
 
-Read [the current product/interaction decision](design.md#current-scope-and-interaction-decision--当前范围与交互决定), [pricing policy](../PRICING.md) and [issue #7](https://github.com/turlamai/publy/issues/7) before implementation. First qualify local preview/copy and explicit delivery to a selected account's drafts, including unknown outcomes, retries and source/account identity. Hosted readiness belongs to [pilot #8](https://github.com/turlamai/publy/issues/8). Public hosting is not on sale. Historical checkmarks below describe earlier work, not current merchant approval, live availability or runtime acceptance; old quotas, payment onboarding assumptions and theme-marketplace expansion are superseded by current policy. No new public-send capability is authorized by this roadmap.
+Read [the current product/interaction decision](design.md#current-scope-and-interaction-decision--当前范围与交互决定), [pricing policy](../PRICING.md) and [issue #7](https://github.com/turlamai-labs/publy/issues/7) before implementation. First qualify local preview/copy and explicit delivery to a selected account's drafts, including unknown outcomes, retries and source/account identity. Hosted readiness belongs to [pilot #8](https://github.com/turlamai-labs/publy/issues/8). Public hosting is not on sale. Historical checkmarks below describe earlier work, not current merchant approval, live availability or runtime acceptance; old quotas, payment onboarding assumptions and theme-marketplace expansion are superseded by current policy. No new public-send capability is authorized by this roadmap.
 
 开工先读上述当前交互范围、PRICING 和 #7：优先验证本地预览/复制、选定账号的明确草稿投递，以及未知结果、重试和内容/账号身份。托管准备由 #8 负责，公开托管未开售。下方勾选记录是历史，不是当前商户获批、线上可用或运行验收证明；旧配额、支付准入假设与主题市场扩张服从当前政策。本路线不授权新增公开群发能力。
 
@@ -167,7 +167,7 @@ Read [the current product/interaction decision](design.md#current-scope-and-inte
 - [x] **定时发布的历史实现**（2026-09-30）：`publy publish --at "..."`、服务端 jobs.json、`publy jobs list/cancel` 与 webhook；旧版自动重试策略已收紧，结果不明时不会自动重发，恢复步骤见[运营指南](operator-guide.zh-CN.md)
 - [x] **webhook**（2026-09-30）：server.json 账号级 webhook URL，publish/failed 事件推送
 - [x] **测试与 CI**（2026-09-30）：33 个单测（core 26 含真实渲染、server 7 含 fastify inject 协议测试），GitHub Actions ubuntu+windows 矩阵
-- [x] **历史 npm 打包实验（已退役，非当前发行方式）**（2026-09-30）：当时曾验证 esbuild 与打包体积；现已停止 npm Registry 发布，CLI 包标为 private。当前 Racket 原生分发属于实验状态，详见 [发行策略](distribution.md) 和 [#18](https://github.com/turlamai/publy/issues/18)
+- [x] **历史 npm 打包实验（已退役，非当前发行方式）**（2026-09-30）：当时曾验证 esbuild 与打包体积；现已停止 npm Registry 发布，CLI 包标为 private。当前 Racket 原生分发属于实验状态，详见 [发行策略](distribution.md) 和 [#18](https://github.com/turlamai-labs/publy/issues/18)
 - [x] **图片消息 text 模式 caption 走 markdown 渲染** + digest 自动生成（首段前 120 字）
 - [x] **字体子集化**（2026-09-30）：pyftsubset GB2312+ASCII 共 7549 字符 → 3.4MB/字重（原 32MB），随包分发零网络，越界字符自动回退全量字体
 - [x] `--custom-theme <path>`：任意 CSS 文件即主题（变量自动解析）
@@ -195,8 +195,8 @@ Obsidian 社区已有 **8+ 个同类公众号发布插件**（Markdown Publisher
 
 2026 年 9 月曾试验购买页、手工开通、虎皮椒和支付宝当面付。这些是历史实验，不代表当前可收款；旧购买入口默认关闭，也不能通过服务器配置启用手工售卖。
 
-- [x] 建立主题注册表与主题展示的初版；外部主题分发仍需签名、版本约束和验收（[#21](https://github.com/turlamai/publy/issues/21)）。
-- [ ] 完成 Commerce / Permit 的支付凭据、账号权益、额度、退款和恢复集成，并验收异常情况（[#17](https://github.com/turlamai/publy/issues/17)、[#44](https://github.com/turlamai/publy/issues/44)）。
+- [x] 建立主题注册表与主题展示的初版；外部主题分发仍需签名、版本约束和验收（[#21](https://github.com/turlamai-labs/publy/issues/21)）。
+- [ ] 完成 Commerce / Permit 的支付凭据、账号权益、额度、退款和恢复集成，并验收异常情况（[#17](https://github.com/turlamai-labs/publy/issues/17)、[#44](https://github.com/turlamai-labs/publy/issues/44)）。
 - [ ] 根据[支付宝 Vibe Pay 接入计划](alipay-vibe-pay-plan.md)完成官方沙箱和商户资格验收；普通服务器配置目前无法开启该实验性支付入口。
 - [ ] 与产品负责人共同核对销售页面、价格、服务条款、隐私政策和最终上架；在此之前不开放公开购买。
 
@@ -210,4 +210,4 @@ MCP 薄封装 / 付费主题市场（70/30）/ Team 审批流 / API 按量计费
 
 先验证发布幂等/超时恢复与凭据边界；审计 WebSocket URL 的长期 key。托管套餐按账号与有界发布配额设计，CLI/自托管路径保留。
 
-执行场景与完成标准见[本仓审查 issue](https://github.com/turlamai/publy/issues/7)及家族[交付标准](https://github.com/turlamai/turlamai.github.io/blob/master/docs/PRODUCT-STANDARD.md)。未完成的跨平台、硬件或真实支付验证仍是显式门禁；本节不表示这些验证已通过。后续一次认领一个切片，证据回填本文件与 issue。
+执行场景与完成标准见[本仓审查 issue](https://github.com/turlamai-labs/publy/issues/7)及家族[交付标准](https://github.com/turlamai-labs/turlamai.github.io/blob/master/docs/PRODUCT-STANDARD.md)。未完成的跨平台、硬件或真实支付验证仍是显式门禁；本节不表示这些验证已通过。后续一次认领一个切片，证据回填本文件与 issue。

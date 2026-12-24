@@ -70,6 +70,6 @@
 | 支付提示买卖家账号相同 | 收款账号不能给自己付款。退出收银台；需要由获授权的另一真实买家自行验证，不能靠另建 Publy 账户解决 |
 | 更换电脑 | 使用同一服务地址和原 Publy Key，恢复原有公众号与权益；无需重新绑定或重新购买 |
 
-仍无法解决时，在[问题反馈](https://github.com/turlamai/publy/issues)提供版本、系统、错误代码和已脱敏截图。不要上传 AppSecret、API Key、二维码付款凭证中的个人资料或完整日志。涉及已付款订单时，通过运营者确认的私密支持渠道处理，不在公开 issue 发支付身份信息。
+仍无法解决时，在[问题反馈](https://github.com/turlamai-labs/publy/issues)提供版本、系统、错误代码和已脱敏截图。不要上传 AppSecret、API Key、二维码付款凭证中的个人资料或完整日志。涉及已付款订单时，通过运营者确认的私密支持渠道处理，不在公开 issue 发支付身份信息。
 
 [完整使用指南](USER-GUIDE.zh-CN.md) · [隐私](privacy.zh-CN.md) · [服务条款](terms.zh-CN.md)

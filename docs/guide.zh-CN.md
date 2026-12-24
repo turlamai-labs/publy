@@ -32,7 +32,7 @@ markdown 文件 → publy CLI → publy-server（你的服务器）→ 微信官
 日常使用可从[官网下载安装便携 CLI](https://publy.jrtx.site/start.html?lang=zh#agent-cli)。包内自带运行时。开发者如需修改或构建 Publy，可按下列命令操作。
 
 ```bash
-git clone https://github.com/turlamai/publy.git && cd publy
+git clone https://github.com/turlamai-labs/publy.git && cd publy
 pnpm install --frozen-lockfile && pnpm -r build
 # 把 publy 命令指向 packages/cli/dist/index.js（全局 bin 或 alias）
 ```
@@ -219,7 +219,7 @@ publy theme preview claude      # 本地渲染样例文章，浏览器即看
 ## 自托管服务器
 
 ```bash
-git clone https://github.com/turlamai/publy.git /opt/publy && cd /opt/publy
+git clone https://github.com/turlamai-labs/publy.git /opt/publy && cd /opt/publy
 pnpm install --frozen-lockfile && pnpm -r build
 # 写 /root/.publy/server.json（见上），然后 systemd 托管：
 # ExecStart=node /opt/publy/packages/server/dist/index.js

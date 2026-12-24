@@ -136,5 +136,5 @@ the hosted page shows customers your real recovery channel.
   retention, customer deletion and merchant admission still need release
   validation.
 
-For non-sensitive problems, use [GitHub Issues](https://github.com/turlamai/publy/issues)
+For non-sensitive problems, use [GitHub Issues](https://github.com/turlamai-labs/publy/issues)
 and include the version and steps to reproduce with synthetic content.

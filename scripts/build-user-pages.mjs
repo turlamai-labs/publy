@@ -13,9 +13,9 @@ md.renderer.rules.heading_open=(tokens,idx)=>{
   return '<'+tokens[idx].tag+' id="'+md.utils.escapeHtml(id)+'">';
 };
 const names={'wechat-setup':'wechat','USER-GUIDE':'user-guide','terms':'terms','privacy':'privacy'};
-function rewrite(source){return source.replaceAll('](../LICENSE)','](https://github.com/turlamai/publy/blob/main/LICENSE)').replace(/\]\(([^)]+\.md)(#[^)]*)?\)/g,(whole,link,hash='')=>{
+function rewrite(source){return source.replaceAll('](../LICENSE)','](https://github.com/turlamai-labs/publy/blob/main/LICENSE)').replace(/\]\(([^)]+\.md)(#[^)]*)?\)/g,(whole,link,hash='')=>{
   const name=path.basename(link).replace(/\.zh-CN(?=\.md$)/,'').replace(/\.md$/,'');
-  return names[name]?`](${names[name]}.html${link.includes('.zh-CN.')?'?lang=zh':'?lang=en'}${hash})`:`](https://github.com/turlamai/publy/blob/main/${link.startsWith('../')?link.slice(3):'docs/'+link}${hash})`;
+  return names[name]?`](${names[name]}.html${link.includes('.zh-CN.')?'?lang=zh':'?lang=en'}${hash})`:`](https://github.com/turlamai-labs/publy/blob/main/${link.startsWith('../')?link.slice(3):'docs/'+link}${hash})`;
 });}
 let stale=false;
 for(const [source,target] of Object.entries(names)){

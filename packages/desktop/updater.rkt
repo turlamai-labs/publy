@@ -6,13 +6,13 @@
 
 (define desktop-manifest-url "https://publy.jrtx.site/desktop/update-manifest.json")
 (define desktop-max-artifact-size (* 150 1024 1024))
-(define github-release-base "https://github.com/turlamai/publy/releases/download")
+(define github-release-base "https://github.com/turlamai-labs/publy/releases/download")
 ;; dl.jrtx.site is a Cloudflare worker in front of the GitHub release: the
 ;; same file, served from a node that is reachable from mainland China.
 ;; The installer is fetched from there first; GitHub remains the fallback.
 ;; Nothing about trust changes, because the size and SHA-256 that glaze
 ;; verifies come from the signed manifest whichever host delivered the file.
-(define edge-release-base "https://dl.jrtx.site/turlamai/publy/releases/download")
+(define edge-release-base "https://dl.jrtx.site/turlamai-labs/publy/releases/download")
 (define (extension platform arch)
   (match (list platform arch)
     ['(macos arm64) 'dmg]
@@ -23,7 +23,7 @@
   (define ext (extension platform arch))
   (and ext (format "publy-desktop-~a-~a-~a.~a" version platform arch ext)))
 (define (release-asset-url version filename)
-  (format "https://github.com/turlamai/publy/releases/download/desktop-v~a/~a" version filename))
+  (format "https://github.com/turlamai-labs/publy/releases/download/desktop-v~a/~a" version filename))
 
 ;; The same candidate with the installer URL moved to the download edge.
 ;; Only GitHub release asset URLs are moved; any other URL is kept as is.

@@ -6,12 +6,12 @@
 
 ## 1. 当前发布阻塞与已关闭安全项
 
-- [#12](https://github.com/turlamai/publy/issues/12)：标准社区安装只获取 Release 的 `main.js`、`manifest.json`、`styles.css`。卡片/WASM/字体及 MathJax 已嵌入 `main.js`。**已用发布资产 0.8.8（SHA-256 与 `SHA256SUMS.txt` 一致）在 macOS/Windows 11/Ubuntu 26.04 的真实 Obsidian 桌面完成干净库三文件验收**（预览、卡片 1080×1440、数学、字体、复制、离线零外连、重启复验），证据见 [#12 评论](https://github.com/turlamai/publy/issues/12#issuecomment-7226487532)。
-- 已关闭的安全项 [#13](https://github.com/turlamai/publy/issues/13)：原生 HTML 预览安全边界经 [#24](https://github.com/turlamai/publy/pull/24)、[#41](https://github.com/turlamai/publy/pull/41) 和 [#43](https://github.com/turlamai/publy/pull/43) 加固；真实桌面验收仍由 #15 跟踪。
-- [#14](https://github.com/turlamai/publy/issues/14)：`0.8.7` Release 已从 main `c0a3573` 发布并通过下载校验；0.8.9 已完成目录审核和公开上架，目录安装复验继续由 #14 跟踪。
-- [#15](https://github.com/turlamai/publy/issues/15)：需要增补真实 Obsidian 桌面安装/交互测试；现有 Node stub 不是原生测试。
+- [#12](https://github.com/turlamai-labs/publy/issues/12)：标准社区安装只获取 Release 的 `main.js`、`manifest.json`、`styles.css`。卡片/WASM/字体及 MathJax 已嵌入 `main.js`。**已用发布资产 0.8.8（SHA-256 与 `SHA256SUMS.txt` 一致）在 macOS/Windows 11/Ubuntu 26.04 的真实 Obsidian 桌面完成干净库三文件验收**（预览、卡片 1080×1440、数学、字体、复制、离线零外连、重启复验），证据见 [#12 评论](https://github.com/turlamai-labs/publy/issues/12#issuecomment-7226487532)。
+- 已关闭的安全项 [#13](https://github.com/turlamai-labs/publy/issues/13)：原生 HTML 预览安全边界经 [#24](https://github.com/turlamai-labs/publy/pull/24)、[#41](https://github.com/turlamai-labs/publy/pull/41) 和 [#43](https://github.com/turlamai-labs/publy/pull/43) 加固；真实桌面验收仍由 #15 跟踪。
+- [#14](https://github.com/turlamai-labs/publy/issues/14)：`0.8.7` Release 已从 main `c0a3573` 发布并通过下载校验；0.8.9 已完成目录审核和公开上架，目录安装复验继续由 #14 跟踪。
+- [#15](https://github.com/turlamai-labs/publy/issues/15)：需要增补真实 Obsidian 桌面安装/交互测试；现有 Node stub 不是原生测试。
 
-不要为了让扫描“变绿”而删除卡片/安全功能，或把已经存在的旧 Release 资产冒充新版本。公开托管尚未开卖（[定价与权益](../PRICING.md)、[运行门禁](https://github.com/turlamai/publy/issues/8)）。
+不要为了让扫描“变绿”而删除卡片/安全功能，或把已经存在的旧 Release 资产冒充新版本。公开托管尚未开卖（[定价与权益](../PRICING.md)、[运行门禁](https://github.com/turlamai-labs/publy/issues/8)）。
 
 ## 2. 官方当前入口（不要再提交旧式目录 PR）
 
@@ -23,7 +23,7 @@
 - 官方[常见问题与付费分类](https://docs.obsidian.md/community-directory/faq)
 - 只读公开[插件目录镜像](https://github.com/obsidianmd/obsidian-releases/blob/master/community-plugins.json)
 
-旧的 Fork + PR 更新 `community-plugins.json` 流程已废弃。初次登记应使用社区目录中的开发者账户和插件提交入口，连接 GitHub 仓库 `https://github.com/turlamai/publy`；后续版本通过 GitHub Release 更新。
+旧的 Fork + PR 更新 `community-plugins.json` 流程已废弃。初次登记应使用社区目录中的开发者账户和插件提交入口，连接 GitHub 仓库 `https://github.com/turlamai-labs/publy`；后续版本通过 GitHub Release 更新。
 
 ## 3. 发布前的机器可验证门禁
 

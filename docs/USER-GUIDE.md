@@ -8,7 +8,7 @@ Turn Markdown into WeChat article drafts and image-post cards, with local previe
 
 CLI, default themes, Obsidian and self-hosting remain free under their existing licences. Public hosted purchasing is open (Personal ¥19 per calendar month, no auto-renewal); there is no unlimited plan.
 
-Install or update Publy through [Obsidian Community Plugins](https://community.obsidian.md/plugins/publy). The [standalone desktop app](https://github.com/turlamai/publy/issues/118) is in candidate testing and has no public installer yet.
+Install or update Publy through [Obsidian Community Plugins](https://community.obsidian.md/plugins/publy). The [standalone desktop app](https://github.com/turlamai-labs/publy/issues/118) is in candidate testing and has no public installer yet.
 
 ## First use without server knowledge
 
@@ -106,7 +106,7 @@ Back up configuration/data and identify the source and dependency versions. Vali
 
 ## Get help
 
-Report problems in [GitHub Issues](https://github.com/turlamai/publy/issues), in English or Chinese. Include the version, OS/architecture, installation channel, steps, expected result and actual result. Reproduce with synthetic input first; do not attach keys, credentials, databases, private source documents or complete logs. Public support has no guaranteed response time.
+Report problems in [GitHub Issues](https://github.com/turlamai-labs/publy/issues), in English or Chinese. Include the version, OS/architecture, installation channel, steps, expected result and actual result. Reproduce with synthetic input first; do not attach keys, credentials, databases, private source documents or complete logs. Public support has no guaranteed response time.
 
 ## Further reading
 
