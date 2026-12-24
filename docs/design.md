@@ -279,7 +279,7 @@ POST /v1/ws-ticket             # 换取短时 WS 票据（替代 URL 携带长�
 
 ```json
 {
-  "account": "TuringLambdaAI",
+  "account": "图兰智",
   "type": "article | image_post",
   "title": "...",
   "html": "<div id=\"publy\" style=\"...\">...</div>",
