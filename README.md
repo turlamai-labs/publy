@@ -56,7 +56,7 @@ Full manual: [English manual](docs/guide.md) · [中文手册](docs/guide.zh-CN.
 
 ## Install
 
-Desktop installers ship from [GitHub releases](https://github.com/turlamai/publy/releases) under the `desktop-v*` tags, named `publy-desktop-<version>-<platform>-<arch>` with `.dmg` (macOS arm64), `.msi` (Windows x64) and `.deb` (Linux x64) suffixes. Each installer has a `.sha256` sidecar; verify it before trusting a download:
+Desktop installers ship from [GitHub releases](https://github.com/turlamai-labs/publy/releases) under the `desktop-v*` tags, named `publy-desktop-<version>-<platform>-<arch>` with `.dmg` (macOS arm64), `.msi` (Windows x64) and `.deb` (Linux x64) suffixes. Each installer has a `.sha256` sidecar; verify it before trusting a download:
 
 ```bash
 shasum -a 256 -c publy-desktop-<version>-macos-arm64.dmg.sha256
