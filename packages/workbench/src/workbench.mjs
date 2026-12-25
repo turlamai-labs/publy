@@ -36,7 +36,7 @@ const hello = "publy"; // 试试改这行
 `;
 const source=get("source"), frame=get("preview"), status=get("status"), file=get("file"), theme=get("theme");
 const media = new Map(); let mediaGeneration=0;
-let lang=navigator.language.toLowerCase().startsWith("zh")?"zh":"en", revision=0, previewGeneration=0, timer;
+let lang=(()=>{try{const s=localStorage.getItem("publy-lang");if(s==="zh"||s==="en")return s}catch{}return navigator.language.toLowerCase().startsWith("zh")?"zh":"en"})(), revision=0, previewGeneration=0, timer;
 const format=get("format"), cards=get("card-preview"), strip=get("card-strip"), caption=get("card-caption");
 const copy=get("copy"), copyFeedback=get("copy-feedback"); let currentPreview=null;
 let draftDialog;
@@ -150,6 +150,6 @@ function translate(){const t=strings[lang];document.documentElement.lang=lang===
  if(format.value==="cards"){get("theme-label").textContent=t.cardTheme;get("preview-label").textContent=t.cardPreview;}
  translateUpdate();translateOffer();render();}
 const langButtons={en:get("lang-en"),zh:get("lang-zh")};
-for(const [value,button] of Object.entries(langButtons))button.addEventListener("click",()=>{if(lang!==value){lang=value;translate();}});
+for(const [value,button] of Object.entries(langButtons))button.addEventListener("click",()=>{if(lang!==value){lang=value;try{localStorage.setItem("publy-lang",lang)}catch{}translate();}});
 draftDialog=installDraftDialog({getPreview:()=>source.value.trim()?currentPreview:null,getLanguage:()=>lang});
 translate();
