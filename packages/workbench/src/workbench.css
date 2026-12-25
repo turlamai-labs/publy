@@ -1,6 +1,6 @@
 :root{color-scheme:light dark;--bg:#faf8f5;--panel:#fff;--ink:#201b16;--muted:#5d554c;--line:#d6ccc2;--accent:#a94e31;font:14px/1.6 system-ui,sans-serif}
 @media(prefers-color-scheme:dark){:root{--bg:#16120f;--panel:#1f1a16;--ink:#f1ece5;--muted:#a89f93;--line:#796e63;--accent:#e08a6b}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}header,.toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 20px;border-bottom:1px solid var(--line)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}header,.toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 20px;border-bottom:1px solid var(--line)}header{padding-top:9px;padding-bottom:9px}
 .toolbar{row-gap:10px;column-gap:0}
 .tool-group{display:inline-flex;align-items:center;gap:8px;flex-wrap:nowrap}
 .tool-group + .tool-group{margin-left:24px;padding-left:24px;border-left:1px solid var(--line)}.brand{font-weight:700;color:var(--accent);text-decoration:none}button,select,.file-button{font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);padding:6px 12px;min-height:36px;transition:background .15s ease,border-color .15s ease,filter .15s ease}
