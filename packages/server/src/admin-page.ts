@@ -1072,9 +1072,12 @@ var EV_CLS = { published: 'ok', failed: 'err', scheduled: '', cancelled: 'dim', 
 function wsUrl() {
   var saved = localStorage.getItem('publy_ws_url');
   if (saved) return saved;
+  // Hosted (Caddy) deployments expose the gateway on the same origin under
+  // /events; the port+1 guess only applies to direct self-host access.
   var port = parseInt(location.port || '0', 10);
-  var next = port ? String(port + 1) : '8081';
-  return (location.protocol === 'https:' ? 'wss://' : 'ws://') + location.hostname + ':' + next + '/events';
+  var scheme = location.protocol === 'https:' ? 'wss://' : 'ws://';
+  if (!port) return scheme + location.hostname + '/events';
+  return scheme + location.hostname + ':' + (port + 1) + '/events';
 }
 function wsSetState(state, text) {
   var dot = document.getElementById('ws-dot'), st = document.getElementById('ws-state');
