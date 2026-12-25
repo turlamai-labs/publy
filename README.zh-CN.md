@@ -59,6 +59,18 @@ publy publish article.md --format article --account me  # 明确授权后才执�
 - [docs/business.md](docs/business.md) — 开源边界、定价、GTM
 - [docs/roadmap.md](docs/roadmap.md) — 当前交付与商业门禁
 
+## 安装
+
+桌面安装包从 [GitHub releases](https://github.com/turlamai-labs/publy/releases) 的 `desktop-v*` 标签发布，文件名为 `publy-desktop-<version>-<platform>-<arch>`，后缀分别是 `.dmg`（macOS arm64）、`.msi`（Windows x64）和 `.deb`（Linux x64）。每个安装包都带一个 `.sha256` 校验文件，下载后先校验再信任：
+
+```bash
+shasum -a 256 -c publy-desktop-<version>-macos-arm64.dmg.sha256
+```
+
+macOS 构建已做 Developer ID 签名并公证，Gatekeeper 打开时不会有警告。Windows 安装包在家族启用 Authenticode 之前没有签名——会出现 SmartScreen 提示，请以上面的校验为准。应用通过签名更新源 `publy.jrtx.site/desktop/update-manifest.json` 自动更新。
+
+想从源码构建，请看 [packages/desktop/README.md](packages/desktop/README.md)（需要 Racket、Glaze、Node 和 pnpm；`node scripts/package-desktop.mjs` 生成候选包）。
+
 ## 支付接入验证
 
 [Commerce 联调说明](scripts/README.md)列出固定依赖版本的 Vibe Pay 下单与签名权益验证。
