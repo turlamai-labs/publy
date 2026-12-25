@@ -1195,7 +1195,7 @@ const ADMIN_CSS = `
   body { font-size: 14px; background: var(--bg); color: var(--text); }
   code, .mono { font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace; }
   button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, .tab:focus-visible {
-    outline: 3px solid #d99445; outline-offset: 2px;
+    outline: 2px solid var(--accent); outline-offset: 1px;
   }
   .muted { color: var(--text-3); font-size: 12px; }
   .right { text-align: right; }
@@ -1266,8 +1266,8 @@ const ADMIN_CSS = `
   .top-actions { display: flex; align-items: center; gap: 8px; }
   .content { padding: 26px 30px 70px; max-width: 1320px; margin: 0 auto; }
 
-  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 20px; margin-bottom: 16px; box-shadow: 0 1px 2px rgba(20,45,30,.04); }
+  .card { background: var(--surface); border-radius: var(--radius);
+    padding: 20px; margin-bottom: 16px; box-shadow: 0 1px 2px rgba(20,45,30,.05), 0 10px 26px rgba(20,45,30,.07); }
   .card h3 { font-size: 14px; font-weight: 650; color: var(--text); border: 0; padding: 0; margin: 0; }
   .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px;
     margin-bottom: 16px; }
@@ -1276,8 +1276,8 @@ const ADMIN_CSS = `
   .hint { color: var(--text-3); font-size: 12px; line-height: 1.8; margin-top: 12px; }
 
   .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(178px, 1fr)); gap: 12px; margin-bottom: 16px; }
-  .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 16px 18px; box-shadow: 0 1px 2px rgba(20,45,30,.04); position: relative; overflow: hidden; }
+  .kpi { background: var(--surface); border-radius: var(--radius);
+    padding: 16px 18px; box-shadow: 0 1px 2px rgba(20,45,30,.05), 0 10px 26px rgba(20,45,30,.07); position: relative; overflow: hidden; }
   .kpi-label { color: var(--text-3); font-size: 11px; letter-spacing: .03em; }
   .kpi-value { font-size: 27px; font-weight: 700; letter-spacing: -.03em; line-height: 1.2; margin: 4px 0 2px; }
   .kpi-meta { color: var(--text-3); font-size: 11px; }
