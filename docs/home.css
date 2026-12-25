@@ -55,29 +55,39 @@ html[lang="zh-CN"] .delivery-hero em { font-style: normal; }
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(.95rem, 2vw, 1.5rem);
 }
-/* One quiet boundary per edge (family design standard §4): the cards lean on
- * the surface tone difference between media and copy, not stacked hairlines. */
+/* Lines to light (family design standard: divide with whitespace and tone,
+ * not outlines): the cards lift off the page by surface + soft shadow and
+ * carry no border at all. */
 .delivery-path {
   display: flex;
   flex-direction: column;
   overflow: hidden;
   min-width: 0;
-  border: 1px solid var(--kit-border);
   border-radius: var(--kit-radius-l);
   background: var(--kit-bg-elevated);
+  box-shadow: 0 1px 3px rgba(32,27,22,.07), 0 14px 34px rgba(32,27,22,.09);
+}
+html[data-theme="dark"] .delivery-path {
+  box-shadow: 0 1px 3px rgba(0,0,0,.45), 0 16px 40px rgba(0,0,0,.55);
 }
 .delivery-path--hosted {
-  /* Accent stays a whisper, not a neon frame: the paid path is already marked
-   * by the accent illustration, price and primary button. */
-  border-color: color-mix(in srgb, var(--kit-accent-strong) 30%, var(--kit-border));
+  /* The paid path is marked by the accent illustration, price and primary
+   * button — not by a tinted frame. */
   scroll-margin-top: 5rem;
 }
 .delivery-media {
   background: var(--kit-bg);
 }
+/* In the dark theme the page-tone media band would dissolve the card's top
+ * half into the background now that borders are gone; the card becomes one
+ * elevated sheet there. The two-tone band reads only in the light theme. */
+html[data-theme="dark"] .delivery-media {
+  background: var(--kit-bg-elevated);
+}
 .delivery-media-label {
+  /* Tone, not a rule: the label sits on the elevated surface while the
+   * media below drops to the page tone — that difference is the seam. */
   padding: .65rem 1rem;
-  border-bottom: 1px solid var(--kit-border);
   font-size: .82rem;
   font-weight: 650;
   color: var(--kit-text-2);
@@ -146,14 +156,13 @@ html[data-theme="dark"] :is(.delivery-actions, .delivery-copy) .kit-btn--primary
   white-space: normal;
 }
 .delivery-selfhost {
+  /* Whitespace is the only separator from the cards above. */
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: .75rem 1.5rem;
-  margin-top: 1.65rem;
-  padding-top: 1.4rem;
-  border-top: 1px solid var(--kit-border);
+  margin-top: 2.6rem;
 }
 .delivery-selfhost h2 { margin: 0 0 .25rem; font-size: 1.05rem; }
 .delivery-selfhost p { margin: 0; color: var(--kit-text-2); max-width: 43rem; font-size: .9rem; }
