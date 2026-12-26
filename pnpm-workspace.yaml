@@ -1,9 +1,0 @@
-packages:
-  - packages/*
-allowBuilds:
-  esbuild: true
-  "@resvg/resvg-js": true
-
-injectWorkspacePackages: true
-syncInjectedDepsAfterScripts:
-  - build
