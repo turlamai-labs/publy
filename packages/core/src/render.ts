@@ -143,7 +143,10 @@ function renderMarkdownWithCleanup(
     : opts.themeCss
       ? { id: themeId, css: resolveVars(opts.themeCss) }
       : loadTheme(themeId);
-  const hljsCss = opts.highlightCss ?? loadHighlightCss(opts.highlight ?? "github");
+  // Dark themes need the dark token palette: the stock github (light) colors
+  // vanish on a dark code background.
+  const DARK_THEMES = new Set(["terminal"]);
+  const hljsCss = opts.highlightCss ?? loadHighlightCss(opts.highlight ?? (DARK_THEMES.has(themeId) ? "github-dark" : "github"));
 
   // 3. DOM post-processing
   const $ = cheerio.load(bodyHtml, null, false);

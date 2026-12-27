@@ -380,7 +380,7 @@ released**: they have no git tag and no GitHub release, so the jump from
 
 ## CLI (npm)
 
-npm releases of `@turinglambdaai/publy` use their own `npm-v*` tags.
+npm releases of the retired package name use their own `npm-v*` tags.
 1.0.0 predates the npm tags; 1.0.1 and 1.0.2 are deprecated and unusable
 as global installs; 1.0.3 is the first usable npm install.
 
