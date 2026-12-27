@@ -61,7 +61,7 @@ publy publish article.md --format article --account me  # 明确授权后才执�
 
 ## 安装
 
-桌面安装包从 [GitHub releases](https://github.com/turlamai-labs/publy/releases) 的 `desktop-v*` 标签发布，文件名为 `publy-desktop-<version>-<platform>-<arch>`，后缀分别是 `.dmg`（macOS arm64）、`.msi`（Windows x64）和 `.deb`（Linux x64）。每个安装包都带一个 `.sha256` 校验文件，下载后先校验再信任：
+桌面安装包在 `desktop-v*` 标签下发布，从[产品主页](https://publy.jrtx.site/)经 `dl.jrtx.site` 下载（[发行说明见 GitHub Releases](https://github.com/turlamai-labs/publy/releases)），文件名为 `publy-desktop-<version>-<platform>-<arch>`，后缀分别是 `.dmg`（macOS arm64）、`.msi`（Windows x64）和 `.deb`（Linux x64）。每个安装包都带一个 `.sha256` 校验文件，下载后先校验再信任：
 
 ```bash
 shasum -a 256 -c publy-desktop-<version>-macos-arm64.dmg.sha256
