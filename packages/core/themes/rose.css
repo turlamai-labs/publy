@@ -61,8 +61,10 @@
 
 #publy p {
     margin: 17px 0;
-    line-height: 1.85;
+    line-height: 1.75;
     color: var(--rose-text);
+    text-align: justify;
+    letter-spacing: 0.5px;
 }
 
 #publy p strong {
@@ -110,7 +112,7 @@
 }
 
 #publy code {
-    font-family: "SF Mono", Consolas, monospace;
+    font-family: "SF Mono", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", "Courier New", monospace;
     padding: 2px 6px;
     background-color: var(--rose-code-bg);
     color: var(--rose-accent);
