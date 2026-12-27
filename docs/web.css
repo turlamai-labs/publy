@@ -32,7 +32,7 @@ html.publy-web {
 .publy-web input,.publy-web select{background:var(--card);color:var(--ink);border:1px solid var(--line);padding:10px 12px;max-width:100%;width:100%}
 .publy-web .pw-wrap button,.publy-web .wrap button,.publy-web .btn.primary{background:var(--kit-accent);color:var(--on-accent);border:1px solid var(--kit-accent);padding:10px 16px}.publy-web .pw-wrap button:hover,.publy-web .wrap button:hover,.publy-web .btn.primary:hover{background:var(--kit-accent-hover);border-color:var(--kit-accent-hover)}
 .publy-web button.secondary,.publy-web a.btn{background:var(--card);color:var(--ink);border:1px solid var(--line)}
-.publy-web .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px}
+.publy-web .card{background:var(--card);border-radius:12px;padding:24px;box-shadow:0 1px 3px rgba(32,27,22,.07),0 14px 34px rgba(32,27,22,.09)}
 .publy-web header{background:var(--paper);backdrop-filter:none}.publy-web .hosted{background:var(--tint)}
 .publy-web code{background:var(--tint);color:var(--ink);overflow-wrap:anywhere}.publy-web pre code{background:transparent;color:inherit}
 .publy-web .brand-mark{color:var(--on-accent)}
@@ -60,7 +60,7 @@ html.publy-web {
 /* Operator surfaces retain their dense layout with the public semantic palette. */
 html.publy-web{--warn:var(--amber)}
 .publy-web .login-view{background:var(--paper)}
-.publy-web .login-panel{background:var(--card);border:1px solid var(--line);box-shadow:none}
+.publy-web .login-panel{background:var(--card);border:0;box-shadow:0 1px 3px rgba(32,27,22,.07),0 14px 34px rgba(32,27,22,.12)}
 .publy-web .brand-mark{color:var(--on-accent);box-shadow:none}
 .publy-web tbody tr:hover td{background:var(--tint)}
 .publy-web .btn-danger-solid{background:var(--danger);color:var(--on-accent)}
