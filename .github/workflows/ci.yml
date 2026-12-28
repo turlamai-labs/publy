@@ -2,8 +2,10 @@ name: CI
 
 on:
   push:
+    paths-ignore: ["README.md", "README.zh-CN.md", "docs/family.css", "docs/family.js", "docs/site-kit.version"]
     branches: [main]
   pull_request:
+    paths-ignore: ["README.md", "README.zh-CN.md", "docs/family.css", "docs/family.js", "docs/site-kit.version"]
 
 concurrency:
   # GitHub retains at most one pending job per concurrency group.
@@ -24,9 +26,9 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
-      - uses: Bogdanp/setup-racket@v1.2
+      - uses: Bogdanp/setup-racket@v1.15
         with:
-          architecture: x64
+          architecture: ${{ runner.os == 'macOS' && 'arm64' || 'x64' }}
           distribution: full
           variant: CS
           version: stable
@@ -87,6 +89,15 @@ jobs:
       - name: Chromium workbench acceptance
         if: runner.os == 'Linux'
         run: bash scripts/test-workbench-browser.sh
+        env:
+          PUBLY_EVIDENCE: ${{ runner.temp }}/workbench
+      - uses: actions/upload-artifact@v4
+        if: always() && runner.os == 'Linux'
+        with:
+          name: publy-workbench-linux
+          path: ${{ runner.temp }}/workbench
+          if-no-files-found: error
+          retention-days: 7
       - run: node --test packages/workbench/tests/hosted-client.test.mjs packages/workbench/tests/pending-draft.test.mjs
       - run: node --test scripts/public-web-generation.test.mjs
       - run: node scripts/sync-public-web.mjs --check
@@ -101,32 +112,16 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-vmpal, windows-latest]
+        os: [ubuntu-latest, macos-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
-      - uses: Bogdanp/setup-racket@v1.2
-        if: runner.os != 'macOS'
+      - uses: Bogdanp/setup-racket@v1.15
         with:
-          architecture: x64
+          architecture: ${{ runner.os == 'macOS' && 'arm64' || 'x64' }}
           distribution: full
           variant: CS
           version: stable
-      - name: Use Racket on the shared macOS runner
-        if: runner.os == 'macOS'
-        shell: bash
-        run: |
-          # Racket is preinstalled in the VMPal macOS virtual machine.
-          version="stable"
-          case "$version" in stable|current) version=9.3 ;; esac
-          echo "$HOME/tools/racket-$version/bin" >> "$GITHUB_PATH"
-          if [ -d "$HOME/tools/cmake/CMake.app/Contents/bin" ]; then
-            echo "$HOME/tools/cmake/CMake.app/Contents/bin" >> "$GITHUB_PATH"
-          fi
-          # The system openssl is LibreSSL without Ed25519.
-          if [ -d "$HOME/tools/openssl/bin" ]; then
-            echo "$HOME/tools/openssl/bin" >> "$GITHUB_PATH"
-          fi
       - name: Check out pinned Permit verifier
         uses: actions/checkout@v4
         with:

@@ -11,7 +11,7 @@ on:
 
 jobs:
   build-host:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -21,20 +21,24 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
-      - uses: Bogdanp/setup-racket@v1.2
+      - uses: Bogdanp/setup-racket@v1.15
         with:
           architecture: x64
           distribution: full
           variant: CS
-          version: stable
+          version: '9.3'
       - uses: actions/checkout@v4
         with:
           repository: turlamai-labs/glaze
           ref: ba2442bb001910d20bca41d0de876e58d6341b63
           path: .deps/glaze
-      - run: sudo apt-get update && sudo apt-get install -y libgtk-3-dev libwebkit2gtk-4.1-dev xvfb
+      - run: sudo apt-get update && sudo apt-get install -y libgtk-3-dev libwebkit2gtk-4.1-dev xvfb dbus-x11
       - run: raco pkg install --auto --batch --no-docs --link .deps/glaze
       - run: pnpm install --frozen-lockfile
       - run: node scripts/build-workbench.mjs
       - run: raco test packages/desktop/main.rkt
-      - run: timeout 80s xvfb-run -a racket packages/desktop/native-smoke.rkt
+      - name: Native WebKit delivery and read-only recovery
+        env:
+          WEBKIT_DISABLE_DMABUF_RENDERER: "1"
+          LIBGL_ALWAYS_SOFTWARE: "1"
+        run: timeout 80s dbus-run-session -- xvfb-run -a racket packages/desktop/native-smoke.rkt
