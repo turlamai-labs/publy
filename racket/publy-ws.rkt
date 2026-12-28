@@ -395,12 +395,14 @@
 
 (module+ main
   (require racket/cmdline)
-  (define config-path
-    (command-line
-     #:program "publy-ws"
-     #:once-each
-     ["--config" c "path to server.json" c]
-     #:args () #f))
+  ;; command-line returns its body value, not the flag value: the handler
+  ;; must store the argument or it is parsed and silently discarded.
+  (define config-path #f)
+  (command-line
+   #:program "publy-ws"
+   #:once-each
+   [("--config") c "path to server.json" (set! config-path c)]
+   #:args () (void))
   (define config (load-config config-path))
   (define g (make-gateway config))
   (define-values (port _supervisor) (serve-gateway! g))
