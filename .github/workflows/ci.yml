@@ -135,7 +135,10 @@ jobs:
           path: .deps/permit
       - name: Install websocket and Permit test dependencies
         run: |
-          raco pkg install --auto --batch websocket
-          raco pkg install --auto --batch --no-docs --name permit .deps/permit
+          # --skip-installed keeps the install idempotent on persistent
+          # self-hosted runners (macos-vmpal), where package state survives
+          # between jobs; fresh hosted runners are unaffected.
+          raco pkg install --auto --batch --skip-installed websocket
+          raco pkg install --auto --batch --no-docs --skip-installed --name permit .deps/permit
       - name: Run Racket tests
         run: raco test racket
