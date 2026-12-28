@@ -2,8 +2,10 @@
 import {createRequire} from "node:module";
 const {chromium}=createRequire(import.meta.url)("playwright");
 import {createServer} from "node:http";
-import {readFile} from "node:fs/promises";
+import {mkdir,writeFile,readFile} from "node:fs/promises";
 import assert from "node:assert/strict";
+const evidence=process.env.PUBLY_EVIDENCE;
+if(evidence)await mkdir(evidence,{recursive:true});
 const root=new URL("../dist/",import.meta.url);
 const mime={"index.html":"text/html","workbench.js":"text/javascript","workbench.css":"text/css","workbench-math.js":"text/javascript","workbench-cards.js":"text/javascript"};
 const server=createServer(async(req,res)=>{
@@ -76,6 +78,7 @@ try{
  assert.match(clipboard,/<strong[^>]*>bold<\/strong>/);
  assert.equal(accounts + posts + portalVisits,0,"free path must not open account or hosted services");
 
+ if(evidence)await page.screenshot({path:evidence+"/preview.png"});
  const source = await page.locator("#source").inputValue();
  await openOffer(page);
  await page.getByRole("dialog",{name:"Send to WeChat drafts with Publy"}).waitFor();
@@ -112,6 +115,7 @@ try{
  await second.locator("#draft-status").filter({hasText:"Draft creation confirmed"}).waitFor();
  assert.equal(posts,1,"recovery must be read-only");
  assert.equal(await second.evaluate(()=>localStorage.getItem("publy.pending-draft.v1")),null);
+ if(evidence)await second.screenshot({path:evidence+"/recovery.png"});
  await second.locator("#draft-close").click();
  await second.locator("#hosted-close").click();
  await second.locator("#format").selectOption("cards");
@@ -135,5 +139,10 @@ try{
  await second.locator("#draft-status").filter({hasText:"Draft creation confirmed"}).waitFor();
  assert.equal(posts,2);
  assert.deepEqual(errors,[]);
+ if(evidence)await writeFile(evidence+"/workbench.json",JSON.stringify({
+  revision:process.env.GITHUB_SHA, platform:process.platform, browser:browser.version(),
+  assertions:["preview-math","clipboard-html","review-no-post","read-only-recovery","card-download"],
+  syntheticPosts:posts, errors
+ }));
  console.log("Chromium free copy, hosted signup entry, delivery and recovery smoke passed");
 }finally{await browser.close();await new Promise(resolve=>server.close(resolve));}
