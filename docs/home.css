@@ -1,19 +1,25 @@
+/* Type scale (2026-12-30): one step down across the page so a
+ * 2560x1440 viewport holds hero + both delivery cards (measured:
+ * 1519px -> ~1350px document height). The h1 cap drops 72px -> 56px;
+ * card headings, hero paddings and section spacing step down with it
+ * to keep the hierarchy ratios intact. */
 .publy-web .delivery-hero {
-  padding: clamp(3.5rem, 7.4vw, 6.75rem) 0 clamp(3rem, 6vw, 5rem);
+  padding: clamp(2.75rem, 5.2vw, 5rem) 0 clamp(2.25rem, 4.2vw, 3.5rem);
   text-align: center;
 }
 .publy-web .delivery-hero h1 {
   margin: 0 auto;
   max-width: 100%;
-  font-size: clamp(2.25rem, 5.4vw, 4.5rem);
+  font-size: clamp(2rem, 3.9vw, 3.5rem);
   line-height: 1.15;
   letter-spacing: -.045em;
   text-wrap: balance;
 }
 html[lang="zh-CN"] .delivery-hero em { font-style: normal; }
 .publy-web .delivery-hero .kit-lead {
-  max-width: 37rem;
-  margin: 1.4rem auto 0;
+  max-width: 35rem;
+  margin: 1.2rem auto 0;
+  font-size: 1.06rem;
   line-height: 1.7;
   text-wrap: pretty;
 }
@@ -26,7 +32,7 @@ html[lang="zh-CN"] .delivery-hero em { font-style: normal; }
 }
 .delivery-demo {
   max-width: 72rem;
-  padding-bottom: clamp(3rem, 6vw, 5rem);
+  padding-bottom: clamp(2.25rem, 4.2vw, 3.5rem);
   scroll-margin-top: 6rem;
 }
 .delivery-demo-heading {
@@ -37,7 +43,7 @@ html[lang="zh-CN"] .delivery-hero em { font-style: normal; }
   gap: .4rem 1rem;
   margin: 0 0 1rem;
 }
-.delivery-demo-heading h2 { margin: 0; font-size: clamp(1.22rem, 2.3vw, 1.55rem); }
+.delivery-demo-heading h2 { margin: 0; font-size: clamp(1.15rem, 1.9vw, 1.4rem); }
 .delivery-demo-heading a,
 .delivery-requirements,
 .delivery-selfhost a {
@@ -118,7 +124,7 @@ html[data-theme="dark"] .delivery-media {
 .delivery-draft-state, .delivery-draft-sample small { color: var(--kit-text-2); font-size: .78rem; }
 .delivery-draft-sample p {
   margin: .5rem 0 .75rem;
-  font-size: clamp(1.05rem, 2.4vw, 1.4rem);
+  font-size: clamp(1rem, 2vw, 1.25rem);
   font-weight: 700;
 }
 .delivery-copy {
@@ -126,9 +132,9 @@ html[data-theme="dark"] .delivery-media {
   display: flex;
   align-items: flex-start;
   flex-direction: column;
-  padding: clamp(1rem, 2.5vw, 1.65rem);
+  padding: clamp(.9rem, 2vw, 1.35rem);
 }
-.delivery-copy h3 { font-size: clamp(1.22rem, 2.4vw, 1.5rem); margin: 0; }
+.delivery-copy h3 { font-size: clamp(1.1rem, 1.9vw, 1.35rem); margin: 0; }
 .delivery-copy p { line-height: 1.7; color: var(--kit-text-2); margin: 0 0 .8rem; }
 .delivery-copy .delivery-price {
   margin: .35rem 0 .8rem;
@@ -162,7 +168,7 @@ html[data-theme="dark"] :is(.delivery-actions, .delivery-copy) .kit-btn--primary
   justify-content: space-between;
   flex-wrap: wrap;
   gap: .75rem 1.5rem;
-  margin-top: 2.6rem;
+  margin-top: 2rem;
 }
 .delivery-selfhost h2 { margin: 0 0 .25rem; font-size: 1.05rem; }
 .delivery-selfhost p { margin: 0; color: var(--kit-text-2); max-width: 43rem; font-size: .9rem; }
