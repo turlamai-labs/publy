@@ -43,6 +43,14 @@ html[lang="zh-CN"] .delivery-hero em { font-style: normal; }
   max-width: 72rem;
   padding-bottom: clamp(2.25rem, 4.2vw, 3.5rem);
 }
+/* The engine line sits right under the heading row; the heading's own
+ * bottom margin tightens so the two read as one unit. */
+.entry-ways .delivery-demo-heading { margin-bottom: .35rem; }
+.entry-sub {
+  margin: 0 0 1rem;
+  color: var(--kit-text-2);
+  font-size: .95rem;
+}
 .entry-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
