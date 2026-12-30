@@ -35,6 +35,55 @@ html[lang="zh-CN"] .delivery-hero em { font-style: normal; }
   padding-bottom: clamp(2.25rem, 4.2vw, 3.5rem);
   scroll-margin-top: 6rem;
 }
+/* Entrances: one formatting engine, four doors. Deliberately quieter
+ * than the delivery cards below — the money section keeps the
+ * hierarchy. Same surface + soft-shadow language, smaller radius and
+ * shadow so the strip reads as a row of links, not a row of offers. */
+.entry-ways {
+  max-width: 72rem;
+  padding-bottom: clamp(2.25rem, 4.2vw, 3.5rem);
+}
+/* The engine line sits right under the heading row; the heading's own
+ * bottom margin tightens so the two read as one unit. */
+.entry-ways .delivery-demo-heading { margin-bottom: .35rem; }
+.entry-sub {
+  margin: 0 0 1rem;
+  color: var(--kit-text-2);
+  font-size: .95rem;
+}
+.entry-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(.7rem, 1.4vw, 1.05rem);
+}
+.entry-way {
+  display: flex;
+  flex-direction: column;
+  gap: .15rem;
+  min-width: 0;
+  padding: .95rem 1.05rem;
+  border-radius: var(--kit-radius-m);
+  background: var(--kit-bg-elevated);
+  box-shadow: 0 1px 2px rgba(32,27,22,.05), 0 6px 18px rgba(32,27,22,.06);
+  color: inherit;
+  text-decoration: none;
+  transition: box-shadow .15s ease, transform .15s ease;
+}
+.entry-way:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 4px rgba(32,27,22,.07), 0 12px 26px rgba(32,27,22,.1);
+}
+html[data-theme="dark"] .entry-way {
+  box-shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 22px rgba(0,0,0,.45);
+}
+.entry-way h3 { margin: 0; font-size: .98rem; }
+.entry-way p { margin: 0; font-size: .84rem; line-height: 1.55; color: var(--kit-text-2); }
+@media (max-width: 50rem) {
+  .entry-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 27rem) {
+  .entry-grid { grid-template-columns: minmax(0, 1fr); }
+}
 .delivery-demo-heading {
   display: flex;
   align-items: baseline;
