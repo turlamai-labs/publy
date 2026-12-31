@@ -7,6 +7,8 @@ on:
   pull_request:
     paths-ignore: ["README.md", "README.zh-CN.md", "docs/family.css", "docs/family.js", "docs/site-kit.version"]
 
+  schedule:
+    - cron: "0 6 * * *"
 concurrency:
   # GitHub retains at most one pending job per concurrency group.
   # Every main push needs its own evidence; only newer revisions of the

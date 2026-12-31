@@ -9,6 +9,10 @@ on:
       - 'scripts/build-workbench.mjs'
       - '.github/workflows/desktop-dev.yml'
 
+concurrency:
+  # Keep every main/tag quality gate; cancel only superseded PR revisions.
+  group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   build-host:
     runs-on: ubuntu-24.04
