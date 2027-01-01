@@ -13,7 +13,7 @@
 
 合规：只走微信公众号官方 API，不做账号模拟，不做浏览器自动化。
 
-Publy 已收录在 [Obsidian 社区插件](https://community.obsidian.md/plugins/publy)。本地预览和复制富文本免费，无需账号或联网。直接投递草稿需要联网并连接微信公众号。你可以免费自部署开源服务，或验证邮箱后开通 ¥29／自然月的官方托管。桌面插件会读取本地素材与可选主题，并写入临时渲染产物。内嵌渲染器超过 Obsidian Sync Standard 的 5 MB 单文件限制。
+Publy 已收录在 [Obsidian 社区插件](https://community.obsidian.md/plugins/publy)。本地预览和复制富文本免费，无需账号或联网。直接投递草稿需要联网并连接微信公众号。你可以免费自部署开源服务，或验证邮箱后开通 ¥19／自然月的官方托管。桌面插件会读取本地素材与可选主题，并写入临时渲染产物。内嵌渲染器超过 Obsidian Sync Standard 的 5 MB 单文件限制。
 
 **使用任意 Markdown 文件：** [跨编辑器使用与商业级验收](docs/editor-workflows.zh-CN.md) · [English](docs/editor-workflows.md)。Obsidian 是可选入口，Publy 不依赖特定编辑器。
 
@@ -21,7 +21,7 @@ Publy 已收录在 [Obsidian 社区插件](https://community.obsidian.md/plugins
 
 ## 开始使用
 
-CLI、默认主题、Obsidian 和自托管按现行许可证保持免费。Personal 托管每个自然月 ¥29，手动续费。
+CLI、默认主题、Obsidian 和自托管按现行许可证保持免费。Personal 托管每个自然月 ¥19，手动续费。
 
 | 路径 | 时间 | 需要准备 |
 | --- | --- | --- |
@@ -61,15 +61,7 @@ publy publish article.md --format article --account me  # 明确授权后才执�
 
 ## 安装
 
-桌面安装包在 `desktop-v*` 标签下发布，从[产品主页](https://publy.jrtx.site/)经 `dl.jrtx.site` 下载（[发行说明见 GitHub Releases](https://github.com/turlamai-labs/publy/releases)），文件名为 `publy-desktop-<version>-<platform>-<arch>`，后缀分别是 `.dmg`（macOS arm64）、`.msi`（Windows x64）和 `.deb`（Linux x64）。每个安装包都带一个 `.sha256` 校验文件，下载后先校验再信任：
-
-```bash
-shasum -a 256 -c publy-desktop-<version>-macos-arm64.dmg.sha256
-```
-
-macOS 构建已做 Developer ID 签名并公证，Gatekeeper 打开时不会有警告。Windows 安装包在家族启用 Authenticode 之前没有签名——会出现 SmartScreen 提示，请以上面的校验为准。应用通过签名更新源 `publy.jrtx.site/desktop/update-manifest.json` 自动更新。
-
-想从源码构建，请看 [packages/desktop/README.md](packages/desktop/README.md)（需要 Racket、Glaze、Node 和 pnpm；`node scripts/package-desktop.mjs` 生成候选包）。
+最快的路径是[浏览器排版台](https://publy-api.jrtx.site/workbench/)——排版与复制无需账号。[开始页](https://publy.jrtx.site/start.html)覆盖 Obsidian 插件与便携 CLI。
 
 ## 支付接入验证
 

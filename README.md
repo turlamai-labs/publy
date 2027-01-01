@@ -14,7 +14,7 @@ Editor-independent Markdown-to-WeChat draft publishing: local rendering and pref
 
 Compliance: Publy only uses official WeChat MP APIs. No account simulation, no browser automation.
 
-Publy is listed in [Obsidian Community Plugins](https://community.obsidian.md/plugins/publy). Local preview and rich-text copy are free without an account or network access. Direct draft delivery needs network access and a connected WeChat Official Account. Use your own open-source Publy server for free, or verify your email to purchase optional Publy hosting for ¥29 per calendar month. The desktop plugin reads local media and optional theme files and creates temporary render outputs. Its bundled renderer exceeds the 5 MB Obsidian Sync Standard per-file limit.
+Publy is listed in [Obsidian Community Plugins](https://community.obsidian.md/plugins/publy). Local preview and rich-text copy are free without an account or network access. Direct draft delivery needs network access and a connected WeChat Official Account. Use your own open-source Publy server for free, or verify your email to purchase optional Publy hosting for ¥19 per calendar month. The desktop plugin reads local media and optional theme files and creates temporary render outputs. Its bundled renderer exceeds the 5 MB Obsidian Sync Standard per-file limit.
 
 **Use any Markdown file:** [English workflow and acceptance criteria](docs/editor-workflows.md) · [中文](docs/editor-workflows.zh-CN.md). Obsidian is optional; Publy does not require a particular editor.
 
@@ -56,15 +56,7 @@ Full manual: [English manual](docs/guide.md) · [中文手册](docs/guide.zh-CN.
 
 ## Install
 
-Desktop installers ship under the `desktop-v*` tags and download from the [product page](https://publy.jrtx.site/) through `dl.jrtx.site` ([release notes on GitHub Releases](https://github.com/turlamai-labs/publy/releases)); they are named `publy-desktop-<version>-<platform>-<arch>` with `.dmg` (macOS arm64), `.msi` (Windows x64) and `.deb` (Linux x64) suffixes. Each installer has a `.sha256` sidecar; verify it before trusting a download:
-
-```bash
-shasum -a 256 -c publy-desktop-<version>-macos-arm64.dmg.sha256
-```
-
-macOS builds are Developer ID signed and notarized, so Gatekeeper opens them without warnings. Windows installers are unsigned until the family enables Authenticode — expect a SmartScreen prompt and rely on the checksum. The app updates itself through the signed update feed at `publy.jrtx.site/desktop/update-manifest.json`.
-
-To build from source instead, follow [packages/desktop/README.md](packages/desktop/README.md) (Racket, Glaze, Node and pnpm; `node scripts/package-desktop.mjs` for a local candidate).
+The fastest path is the [browser workbench](https://publy-api.jrtx.site/workbench/) — no account for formatting and copy. The [start page](https://publy.jrtx.site/start.html) covers the Obsidian plugin and the portable CLI.
 
 ## Payment integration checks
 
