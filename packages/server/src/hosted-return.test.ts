@@ -30,7 +30,7 @@ test("browser return activates a plan only from a current verified Permit proof"
     fs.writeFileSync(script, `let s='';process.stdin.on('data',c=>s+=c);process.stdin.on('end',()=>{const x=JSON.parse(s);
       if(typeof x.account!=='string'||x.plan!=='personal')process.exit(2);
       process.stdout.write(JSON.stringify({status:'admitted',authorizes_use:true,entitlement_id:'ent-1',revision:3,
-        payload_sha256:'a'.repeat(64),use_expires_at:'2027-01-01T00:00:00Z'}));});`);
+        payload_sha256:'a'.repeat(64),use_expires_at:new Date(Date.now()+30*864e5).toISOString()}));});`);
     const config: ServerConfig = { port: 0, apiKey: "admin", dataDir: dir,
       accounts: [{ name: "fixture", appId: "wx_fixture", appSecret: "synthetic" }],
       hostedCheckout: { endpoint: "http://127.0.0.1:9/v1/hosted/alipay-checkout", serviceId: "publy",
