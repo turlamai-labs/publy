@@ -40,12 +40,4 @@ await Promise.all([
   plugins:[bundledHarfBuzz],globalName:"PublyCards",outfile:path.join(out,"workbench-cards.js")})
 ]);
 for(const name of ["index.html","workbench.css"])await fs.copyFile(path.join(src,name),path.join(out,name));
-const desktop=path.join(root,"packages/workbench/dist-desktop");
-await fs.mkdir(desktop,{recursive:true});
-for(const name of ["workbench.js","workbench.css","workbench-math.js","workbench-cards.js"])await fs.copyFile(path.join(out,name),path.join(desktop,name));
-const html=await fs.readFile(path.join(out,"index.html"),"utf8");
-await fs.writeFile(path.join(desktop,"index.html"),html
- .replace("<html ","<html data-desktop ")
- .replace("connect-src https://publy-api.jrtx.site","connect-src 'none'")
- .replace('<script src="workbench.js" defer>', '<script src="/glaze/api.js" defer></script><script src="workbench.js" defer>'));
 console.log("Development workbench built:",out);
