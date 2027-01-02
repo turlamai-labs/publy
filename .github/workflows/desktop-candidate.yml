@@ -12,32 +12,51 @@ on:
       - 'scripts/test-desktop-feed.sh'
       - 'scripts/*desktop-update*.rkt'
       - '.github/workflows/desktop-candidate.yml'
+  schedule:
+    - cron: '23 18 * * *'
   workflow_dispatch:
 
 permissions:
   contents: read
   actions: read
 
+concurrency:
+  # Cancel only obsolete PR runs; never cancel required checks on main.
+  # Each main push has a distinct run ID even when several commits arrive quickly.
+  group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
+  # A PR builds the two candidates that need no macOS runner; the night and a
+  # manual run build all three. The feed acceptance signs a complete set, so
+  # it only runs where a complete set exists.
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    outputs:
+      matrix: ${{ steps.emit.outputs.matrix }}
+    steps:
+      - id: emit
+        shell: bash
+        run: |
+          set -euo pipefail
+          linux='{"runner":"ubuntu-24.04","baseline-sha256":"131b62ff99ff6e2ff2c21144f3d64e136113d0aad9b2123097e8a661ad40c981","platform":"linux-x64","racket":"x64"}'
+          macos='{"runner":"macos-latest","baseline-sha256":"d42b183df5151bf846eb1be76ff94ea25523aeffcaabf24387566e59478b2d1b","platform":"macos-arm64","racket":"arm64"}'
+          windows='{"runner":"windows-latest","baseline-sha256":"52e142f90182486ffa4c9228b8f0052952e53c8a05488c285e7a5d4ddd3dfc21","platform":"windows-x64","racket":"x64"}'
+          if [ "${GITHUB_EVENT_NAME}" = "pull_request" ]; then
+            include="${linux},${windows}"
+          else
+            include="${linux},${macos},${windows}"
+          fi
+          printf 'matrix={"include":[%s]}\n' "$include" >> "$GITHUB_OUTPUT"
+
   installer:
     name: Installer (${{ matrix.platform }})
+    needs: plan
     timeout-minutes: 20
     strategy:
       fail-fast: false
-      matrix:
-        include:
-          - runner: ubuntu-24.04
-            baseline-sha256: 131b62ff99ff6e2ff2c21144f3d64e136113d0aad9b2123097e8a661ad40c981
-            platform: linux-x64
-            racket: x64
-          - runner: macos-latest
-            baseline-sha256: d42b183df5151bf846eb1be76ff94ea25523aeffcaabf24387566e59478b2d1b
-            platform: macos-arm64
-            racket: arm64
-          - runner: windows-latest
-            baseline-sha256: 52e142f90182486ffa4c9228b8f0052952e53c8a05488c285e7a5d4ddd3dfc21
-            platform: windows-x64
-            racket: x64
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v4
@@ -91,6 +110,7 @@ jobs:
   signed-feed:
     name: Signed update feed
     needs: installer
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
